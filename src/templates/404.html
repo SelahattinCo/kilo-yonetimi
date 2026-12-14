@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import icon with context %}
+{% block main %}
+<section class="section notfound" aria-labelledby="baslik">
+<div class="wrap narrow">
+<p class="kicker">Sayfa bulunamadı</p>
+<h1 id="baslik">Aradığın sayfayı bulamadık</h1>
+<p class="lead">Bağlantı değişmiş ya da kaldırılmış olabilir. Ana sayfadan devam edebilirsin.</p>
+<p><a class="btn btn-primary btn-lg" href="{{ root }}">Ana sayfaya dön</a></p>
+</div>
+</section>
+{% endblock %}

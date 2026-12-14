@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Paylaşım görseli</title>
+<style>
+@font-face{font-family:"Noto Sans";src:url(noto-sans.woff2) format("woff2");font-weight:400 700}
+@font-face{font-family:"Noto Sans Display";src:url(noto-sans-display.woff2) format("woff2");font-weight:600 800}
+*{box-sizing:border-box}
+html,body{margin:0;width:1200px;height:630px;overflow:hidden}
+body{position:relative;font-family:"Noto Sans",sans-serif;color:#002755;
+  background:radial-gradient(70% 90% at 88% 10%,#DCEEFC 0%,rgba(220,238,252,0) 60%),linear-gradient(160deg,#F4F9FE 0%,#FBFDFD 60%,#EEF8F8 100%)}
+.copy{position:absolute;left:76px;top:70px;width:640px}
+.logo{width:210px;display:block}
+.pill{display:inline-flex;align-items:center;gap:10px;margin-top:44px;padding:9px 18px 9px 12px;border-radius:999px;background:#fff;border:1px solid #DCE5EF;font-weight:700;font-size:21px;box-shadow:0 1px 2px rgba(0,39,85,.06)}
+.bars{display:inline-grid;grid-template-rows:2fr 2.4fr 7.8fr 4.2fr;width:7px;height:22px;border-radius:2px;overflow:hidden}
+.bars i:nth-child(1){background:#6BD0E7}.bars i:nth-child(2){background:#00BBB6}.bars i:nth-child(3){background:#0061C8}.bars i:nth-child(4){background:#002755}
+h1{margin:26px 0 0;font-family:"Noto Sans Display",sans-serif;font-weight:800;font-size:62px;line-height:1.06;letter-spacing:-.025em}
+p.sub{margin:22px 0 0;font-size:26px;line-height:1.4;color:#4F5D73}
+.halo{position:absolute;right:40px;top:40px;width:520px;height:520px;border-radius:50%;
+  background:radial-gradient(circle at 50% 45%,#fff 0 38%,rgba(255,255,255,0) 39%),conic-gradient(from 210deg,rgba(107,208,231,.55),rgba(0,187,182,.35),rgba(0,97,200,.25),rgba(107,208,231,.55));opacity:.8}
+.phone{position:absolute;right:140px;top:58px;width:320px;padding:10px;border-radius:52px;background:#0B1830;box-shadow:0 2px 6px rgba(0,39,85,.08),0 40px 70px -16px rgba(0,39,85,.35)}
+.phone img{display:block;width:100%;border-radius:42px}
+.phone::after{content:"";position:absolute;top:21px;left:50%;width:30%;height:24px;transform:translateX(-50%);border-radius:14px;background:#0B1830}
+</style>
+</head>
+<body>
+<div class="halo"></div>
+<div class="phone"><img src="ekran-kilo-600.webp" alt=""></div>
+<div class="copy">
+<img class="logo" src="albert-health.svg" alt="Albert Health">
+<div class="pill"><span class="bars"><i></i><i></i><i></i><i></i></span>Ücretsiz · iPhone ve Android</div>
+<h1>Kilo yönetimi sürecini<br>tek uygulamada<br>takip et</h1>
+<p class="sub">Kilo takibi, hatırlatmalar ve doktorunla paylaşım</p>
+</div>
+</body>
+</html>

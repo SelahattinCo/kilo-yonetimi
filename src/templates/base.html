@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="tr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="{{ csp }}">
+<title>{{ page.title }}</title>
+<meta name="description" content="{{ page.description }}">
+<meta name="robots" content="{{ 'noindex, follow' if page.noindex else 'index, follow, max-image-preview:large' }}">
+<link rel="canonical" href="{{ page.canonical }}">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#FBFDFD">
+<meta name="format-detection" content="telephone=no">
+{% if page.smart_banner %}<meta name="apple-itunes-app" content="app-id={{ cfg.links.app_store_id }}">
+{% endif %}
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="Albert Health">
+<meta property="og:title" content="{{ page.og_title }}">
+<meta property="og:description" content="{{ page.og_description }}">
+<meta property="og:url" content="{{ page.canonical }}">
+<meta property="og:image" content="{{ abs_url('assets/img/og.jpg') }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Albert Health logosu ve telefon ekranında kilo grafiği">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{{ root }}assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{{ root }}assets/img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="{{ root }}assets/img/apple-touch-icon.png">
+<link rel="preload" href="{{ root }}assets/fonts/noto-sans-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ root }}assets/fonts/noto-sans.woff2" as="font" type="font/woff2" crossorigin>
+<script>{{ head_js }}</script>
+<style>{{ css }}</style>
+<script src="{{ root }}assets/js/site.js?v={{ asset_version }}" defer></script>
+<script type="application/json" id="site-config">{{ client_config }}</script>
+{% if jsonld %}<script type="application/ld+json">{{ jsonld }}</script>
+{% endif %}
+</head>
+<body data-page="{{ page.slug }}">
+<a class="skip" href="#icerik">İçeriğe geç</a>
+{% if preview %}{% include "partials/preview-bar.html" %}{% endif %}
+{% block header %}{% include "partials/header.html" %}{% endblock %}
+<main id="icerik">
+{% block main %}{% endblock %}
+</main>
+{% block footer %}{% include "partials/footer.html" %}{% endblock %}
+{% block after %}{% endblock %}
+{% if cfg.analytics.enabled %}{% include "partials/consent.html" %}{% endif %}
+</body>
+</html>

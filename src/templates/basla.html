@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import icon, cta, badges with context %}
+{% block header %}
+<header class="site-header simple">
+<div class="wrap header-inner">
+<a class="brand" href="{{ root }}" aria-label="Albert Kilo Yönetimi Programı ana sayfası"><img src="{{ root }}assets/img/albert-health.svg" width="124" height="22" alt=""></a>
+</div>
+</header>
+{% endblock %}
+{% block main %}
+<section class="basla" aria-labelledby="baslik">
+<div class="wrap narrow">
+<img class="basla-mark" src="{{ root }}assets/img/favicon.svg" width="72" height="72" alt="">
+<h1 id="baslik">Albert'i telefonuna indir</h1>
+<p class="lead">Bağlantı seni mağazaya ya da uygulamaya yönlendiriyor. Yönlendirme olmadıysa telefonuna uygun mağazayı seç.</p>
+<p class="inapp-note">{{ icon("info") }}<span>Sayfa açılmadıysa sağ üstteki menüden “Tarayıcıda aç”ı seç.</span></p>
+<div class="m-only basla-open">{{ cta("basla", "Albert'te aç") }}</div>
+{{ badges("basla", direct=True) }}
+<div class="d-only basla-qr">
+<img src="{{ root }}assets/img/qr-basla-masaustu.svg" width="160" height="160" alt="Bu sayfayı telefonda açan QR kod" decoding="async">
+<p>Bilgisayardaysan bu kodu telefonunun kamerasıyla okut; sayfa telefonunda açılır.</p>
+</div>
+<p class="small">Albert Kilo Yönetimi Programı ücretsizdir. <a href="{{ root }}">Program hakkında bilgi al</a></p>
+</div>
+</section>
+{% endblock %}
+{% block footer %}
+<footer class="mini-footer">
+<div class="wrap narrow">
+<p>Albert tıbbi tavsiye, tanı ya da tedavi sunmaz ve doktorunun yerine geçmez.</p>
+<p class="tm">App Store, Apple Inc.'in hizmet markasıdır. Google Play ve Google Play logosu Google LLC'nin ticari markalarıdır.</p>
+</div>
+</footer>
+{% endblock %}

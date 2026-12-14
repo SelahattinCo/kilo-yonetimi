@@ -1,0 +1,188 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import onay, icon, cta, badges, qr_card, phone, panel, faq_item with context %}
+{% block main %}
+
+{# 1 · İlk ekran: ne olduğu, kime ne sağladığı, ücretsiz olduğu ve ilk eylem #}
+<section class="hero" aria-labelledby="baslik" data-hero>
+<div class="wrap hero-grid">
+<div class="hero-copy">
+<p class="eyebrow"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>{{ hero.eyebrow }}</p>
+<h1 id="baslik">{{ hero.h1 }}</h1>
+<p class="lead">Kilonu ve ilerlemeni kaydet, tedavi hatırlatmalarını kur, dilersen verilerini kendi doktorunla paylaş.</p>
+<div class="hero-actions m-only">
+{{ cta("hero") }}
+</div>
+<ul class="ticks" role="list">
+<li>{{ icon("check") }}Davet kodu gerekmez</li>
+<li>{{ icon("check") }}Doktorun olmasa da kullanabilirsin</li>
+<li>{{ icon("check") }}iPhone ve Android</li>
+</ul>
+{{ qr_card("web-ilk-ekran", "hero-desktop") }}
+{% call onay("Eksik bilgi · belgenin kapsamı ve tarihi", "p", "trust-line") %}{{ icon("lock") }}Albert, ISO 27001 bilgi güvenliği sertifikasına sahiptir.{% endcall %}
+</div>
+<div class="hero-visual">
+<div class="halo" aria-hidden="true"></div>
+{{ phone("ekran-kilo", "Albert uygulamasında Sağlık Ölçümlerim ekranı: haftalık kilo grafiği ve 89,4 kg, 89,7 kg, 89,5 kg kayıtları", "phone-hero", eager=True, sizes="(min-width: 900px) 300px, 250px") }}
+<p class="chip chip-a">{{ icon("bell") }}<span><strong>Hatırlatma</strong>Kilonu kaydetme zamanı</span></p>
+<p class="chip chip-b">{{ icon("share-doc") }}<span><strong>Doktorunla paylaşım</strong>Paylaşmak senin kararın</span></p>
+<p class="visual-note">Uygulama ekranı · örnek veriler</p>
+</div>
+</div>
+</section>
+
+{# 2 · Kimler için: "benim için mi?" sorusu #}
+<section class="section" id="kimler-icin" aria-labelledby="kimler-baslik">
+<div class="wrap">
+<div class="section-head">
+<p class="kicker">Kimler için?</p>
+<h2 id="kimler-baslik">Kilo yönetimi yolculuğunun neresinde olursan ol</h2>
+</div>
+<ul class="cards-3" role="list">
+<li class="card">
+<span class="card-ico">{{ icon("clipboard") }}</span>
+<h3>Tedavi sürecindeysen</h3>
+<p>Tedavi ve kullanım hatırlatmalarını kur, ilerlemeni kaydet, kontrollerinde doktorunla paylaş.</p>
+</li>
+<li class="card">
+<span class="card-ico">{{ icon("stetho") }}</span>
+<h3>Doktorun önerdiyse</h3>
+<p>Nereden başlayacağını öğren, küçük adımlarla ilerle, bir sonraki görüşmende ilerlemeni göster.</p>
+</li>
+<li class="card">
+<span class="card-ico">{{ icon("sprout") }}</span>
+<h3>Kendi başına başlamak istiyorsan</h3>
+<p>Kilonu ve ilerlemeni takip et, güvenilir bilgilerle kendi hızında ilerle.</p>
+</li>
+</ul>
+<p class="note">{{ icon("info") }}<span>Programa katılmak için tedavi görmen, tanı almış olman ya da doktor yönlendirmesi gerekmez.</span></p>
+</div>
+</section>
+
+{# 3 · Uygulamada neler var: doğrulanmış özellikler, gerçek ekranlar #}
+<section class="section section-tint" id="program" aria-labelledby="program-baslik">
+<div class="wrap feature-grid">
+<div class="feature-copy">
+<p class="kicker">Program</p>
+<h2 id="program-baslik">Uygulamada neler var?</h2>
+<p class="section-lead">Albert Kilo Yönetimi Programı, Albert Health uygulamasının içinde yer alan ücretsiz bir programdır. Kilonu, ölçümlerini, öğünlerini ve hareketini tek yerde kaydeder, hatırlatmalar kurarsın.</p>
+<ul class="features" role="list">
+<li><span class="f-ico">{{ icon("chart") }}</span><div><h3>Kilo ve ölçümler</h3><p>Kilonu ve bel çevreni kaydet, değişimi grafikte gör.</p></div></li>
+<li><span class="f-ico">{{ icon("bell") }}</span><div><h3>Hatırlatmalar</h3><p>Tedavin, ölçümlerin ve düzenli yapman gerekenler için hatırlatma kur; zamanı gelince uygulama sana haber versin.</p></div></li>
+<li><span class="f-ico">{{ icon("camera") }}</span><div><h3>Öğün ve hareket kaydı</h3><p>Öğünlerini fotoğrafla kaydet, adımlarını telefonunun sağlık uygulamasından al.{% call onay("Eksik bilgi · fotoğraftan kalori tahmini ekran görüntüsüyle teyit edilmeli", "span") %} Fotoğraftan kalori tahmini de görebilirsin.{% endcall %}</p></div></li>
+<li><span class="f-ico">{{ icon("flag") }}</span><div><h3>Haftalık küçük adımlar</h3><p>Her hafta kısa okumalar ve küçük görevlerle kendi hızında ilerle; içerikler obezite, beslenme, hareket ve tedavi sürecini anlatır.</p></div></li>
+<li><span class="f-ico">{{ icon("share-doc") }}</span><div><h3>Doktorunla paylaşım</h3><p>Dilersen verilerini kendi doktorunla paylaş ya da doktorunu Albert'e davet et. <a href="#doktor">Nasıl çalışır?</a></p></div></li>
+</ul>
+<div class="m-only">{{ cta("features") }}</div>
+</div>
+<div class="feature-visual">
+<figure class="phones">
+{{ phone("ekran-hatirlatici", "Hatırlatıcı kurma ekranı: her gün 08.00 ve 20.00 için iki hatırlatma", "phone-back", sizes="(min-width: 900px) 250px, 170px") }}
+{{ phone("ekran-ogun", "Öğün kaydı ekranı: öğle yemeğinin fotoğrafı, not alanı ve öğün tarihi", "phone-front", sizes="(min-width: 900px) 270px, 190px") }}
+<figcaption class="visual-note">Uygulama ekranları · örnek veriler</figcaption>
+</figure>
+</div>
+</div>
+</section>
+
+{# 4 · Doktorunla: farklılaştırıcı; yanlış algıyı (Albert doktor sağlar) önler #}
+<section class="section section-navy" id="doktor" aria-labelledby="doktor-baslik">
+<div class="wrap doctor-grid">
+<div class="doctor-copy">
+<p class="kicker">İsteğe bağlı</p>
+<h2 id="doktor-baslik">Doktorunla birlikte ilerlemek istersen</h2>
+<ol class="mini-steps" role="list">
+<li><span class="n" aria-hidden="true">1</span><span>Uygulamayı indir ve programa katıl.</span></li>
+<li><span class="n" aria-hidden="true">2</span><span>Doktorunu davet et ya da verilerini onunla paylaş.</span></li>
+<li><span class="n" aria-hidden="true">3</span><span>Doktorun, paylaştığın verilerle ilerlemeni görür.</span></li>
+</ol>
+{% call onay("Hukuk onayı · ifade", "p", "on-dark") %}Doktorun ilerlemeni kontroller arasında da görebilir.{% endcall %}
+<div class="callout">{{ icon("info") }}<p>Albert doktor ya da sağlık hizmeti sağlamaz; kendi doktorunla bağlantı kurmanı kolaylaştırır. Doktorun yoksa programı yine kullanabilirsin. Paylaşıp paylaşmamak senin kararın.</p></div>
+<a class="link-arrow" href="{{ root }}doktorlar-icin/">Hekim misiniz? Doktorlar için bilgi{{ icon("arrow") }}</a>
+</div>
+{{ panel("doctor-panel") }}
+</div>
+</section>
+
+{# 5 · Üç adım: kayıt sürprizini ve bırakmayı azaltır #}
+<section class="section" id="nasil" aria-labelledby="nasil-baslik">
+<div class="wrap">
+<div class="section-head center">
+<p class="kicker">Nasıl başlarım?</p>
+<h2 id="nasil-baslik">Başlamak üç adım</h2>
+</div>
+<ol class="steps" role="list">
+<li class="step"><span class="step-n" aria-hidden="true">1</span><h3>İndir</h3><p>Butona dokun, uygulamayı ücretsiz indir.</p></li>
+<li class="step"><span class="step-n" aria-hidden="true">2</span><h3>Hesabını oluştur</h3><p>Telefon numaranı yaz, sana gelen doğrulama koduyla giriş yap.</p></li>
+<li class="step"><span class="step-n" aria-hidden="true">3</span><h3>Programa katıl</h3><p>Program seni karşılar. Birkaç soruyu yanıtladıktan sonra yolculuğun hazır olur.</p></li>
+</ol>
+<p class="note center">{{ icon("info") }}<span>Bu sayfadaki butonla indirdiğinde program seni doğrudan karşılar; davet kodu gerekmez.</span></p>
+<div class="center-row m-only">{{ cta("steps") }}</div>
+</div>
+</section>
+
+{# 6 · Veriler: gizlilik kaygısı benimsemeyi etkileyen başlıca engellerden #}
+<section class="section section-tint" id="veriler" aria-labelledby="veriler-baslik">
+<div class="wrap data-grid">
+<div class="data-head">
+<p class="kicker">Verilerin</p>
+<h2 id="veriler-baslik">Verilerini kimin göreceğine sen karar verirsin</h2>
+</div>
+<div class="data-body">
+<ul class="checks data-panel" role="list">
+<li>{{ icon("check") }}<span>Doktorunla paylaşım isteğe bağlıdır; paylaşmayı sen başlatırsın.</span></li>
+{% call onay("Hukuk onayı · gizlilik politikasıyla birebir aynı olmalı", "li") %}{{ icon("check") }}<span>Sağlık verilerin reklam amacıyla kullanılmaz ve reklam şirketleriyle paylaşılmaz.</span>{% endcall %}
+{% call onay("Eksik bilgi · gizlilik politikasıyla teyit edilmeli", "li") %}{{ icon("check") }}<span>Verilerin Türkiye'deki sunucularda saklanır.</span>{% endcall %}
+{% call onay("Eksik bilgi · silme sonrasında verinin akıbeti", "li") %}{{ icon("check") }}<span>Hesabını uygulamanın ayarlarından istediğin zaman silebilirsin.</span>{% endcall %}
+<li>{{ icon("check") }}<span>Bu sitede form yok; sayfayı gezerken senden kişisel bilgi istenmez.</span></li>
+</ul>
+<p class="inline-links"><a href="{{ cfg.links.privacy }}" hreflang="en">Gizlilik politikası</a><a href="{{ cfg.links.kvkk }}" hreflang="en">KVKK aydınlatma metni</a><a href="{{ root }}program-hakkinda/#veriler">Verilerin nasıl kullanılıyor?</a></p>
+{% call onay("Eksik bilgi · her belgenin kapsamı, geçerlilik tarihi ve numarası", "div", "docs-card") %}
+<h3>Belgeler</h3>
+<dl class="docs">
+<div><dt>ISO 27001</dt><dd>Bilgi güvenliğinin yönetimi için uluslararası standart.</dd></div>
+<div><dt>ISO 27701</dt><dd>Kişisel verilerin gizliliğinin yönetimi için uluslararası standart.</dd></div>
+<div><dt>ISO 13485</dt><dd>Tıbbi cihaz yazılımı geliştiren kuruluşlar için kalite yönetimi standardı.</dd></div>
+<div><dt>Sağlık Bakanlığı kaydı</dt><dd>Kaydın adı ve numarası eklenecek.</dd></div>
+</dl>
+{% endcall %}
+</div>
+</div>
+</section>
+
+{# 7 · Sıkça sorulan sorular: itirazları karşılar, GEO için doğrudan yanıtlar #}
+<section class="section" id="sss" aria-labelledby="sss-baslik">
+<div class="wrap narrow">
+<div class="section-head center">
+<p class="kicker">Sıkça sorulanlar</p>
+<h2 id="sss-baslik">Aklındaki sorular</h2>
+</div>
+<div class="faq">
+{% for item in sss %}{% if item.onay %}{% call onay(item.onay) %}{{ faq_item(item) }}{% endcall %}{% else %}{{ faq_item(item) }}{% endif %}
+{% endfor %}
+</div>
+<p class="note center">{{ icon("mail") }}<span>Başka bir sorun varsa yaz: <a href="mailto:{{ cfg.company.email }}">{{ cfg.company.email }}</a></span></p>
+</div>
+</section>
+
+{# 8 · Son çağrı: kararlı ziyaretçi için son eylem; masaüstünden telefona geçiş #}
+<section class="section final-section" id="indir" aria-labelledby="indir-baslik" data-final>
+<div class="wrap">
+<div class="final">
+<div class="final-copy">
+<h2 id="indir-baslik">Kilo yönetimi sürecini bugün takip etmeye başla</h2>
+<p>Albert Kilo Yönetimi Programı ücretsiz. İndir, programa katıl, kendi hızında ilerle.</p>
+<div class="m-only">{{ badges("final") }}</div>
+<a class="share" href="{{ share.whatsapp }}" target="_blank" rel="noopener" data-share data-share-url="{{ share.url }}" data-share-text="{{ share.text }}" data-share-title="{{ cfg.program.name }}" data-track="share_click" data-placement="final">{{ icon("share") }}Bağlantıyı bir yakınına gönder</a>
+</div>
+{{ qr_card("web-son", "final-desktop") }}
+</div>
+</div>
+</section>
+{% endblock %}
+
+{% block after %}
+<div class="sticky-cta" data-sticky inert>
+<p class="sticky-label"><img src="{{ root }}assets/img/favicon.svg" width="28" height="28" alt=""><span><strong>Albert</strong> · Ücretsiz</span></p>
+{{ cta("sticky", "Uygulamayı indir", "btn btn-primary") }}
+</div>
+{% endblock %}

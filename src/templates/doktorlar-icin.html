@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import onay, icon, panel with context %}
+{% block main %}
+<section class="page-hero" aria-labelledby="baslik">
+<div class="wrap">
+<nav class="crumbs" aria-label="Sayfa konumu"><ol role="list"><li><a href="{{ root }}">Kilo Yönetimi Programı</a></li><li><span aria-current="page">Doktorlar için</span></li></ol></nav>
+<div class="page-hero-grid">
+<div>
+<p class="eyebrow"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Hekimler için</p>
+<h1 id="baslik">Hastalarınızın kilo yönetimi sürecini kontroller arasında da görün</h1>
+<p class="lead">Albert Kilo Yönetimi Programı hastalarınız için ücretsizdir. Hastanız verilerini sizinle paylaştığında kilo ve ilerleme kayıtlarını görebilirsiniz.</p>
+<div class="page-hero-actions">
+<a class="btn btn-primary btn-lg" href="{{ share.whatsapp }}" target="_blank" rel="noopener" data-share data-share-url="{{ share.url }}" data-share-text="{{ share.text }}" data-share-title="{{ cfg.program.name }}" data-track="share_click" data-placement="hekim">{{ icon("share") }}Bağlantıyı hastanıza gönderin</a>
+<a class="link-arrow" href="#nasil-calisir">Nasıl çalışır?{{ icon("arrow") }}</a>
+</div>
+</div>
+<div class="qr-panel">
+<img src="{{ root }}assets/img/qr-hekim.svg" width="200" height="200" alt="Hastanın telefonuyla okutacağı, uygulamanın indirme sayfasına giden QR kod" decoding="async">
+<p class="qr-title">Hastanız bu kodu telefonunun kamerasıyla okutabilir</p>
+<p class="qr-text">Kod, uygulamanın indirme sayfasını açar. Program, hastanızı uygulamada davet kodu olmadan karşılar.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section" id="nasil-calisir" aria-labelledby="nasil-baslik">
+<div class="wrap">
+<div class="section-head">
+<p class="kicker">Nasıl çalışır?</p>
+<h2 id="nasil-baslik">Hastanızla üç adımda bağlantı</h2>
+</div>
+<ol class="steps" role="list">
+<li class="step"><span class="step-n" aria-hidden="true">1</span><h3>Bağlantıyı verin</h3><p>Hastanıza bu sayfadaki QR kodu okutun ya da bağlantıyı gönderin.</p></li>
+<li class="step"><span class="step-n" aria-hidden="true">2</span><h3>Hastanız katılır</h3><p>Hastanız uygulamayı ücretsiz indirir ve programa katılır.</p></li>
+<li class="step"><span class="step-n" aria-hidden="true">3</span><h3>Kayıtları görün</h3><p>Hastanız sizi davet eder ya da verilerini sizinle paylaşır; kayıtları hekim panelinden görürsünüz.</p></li>
+</ol>
+{% call onay("Eksik bilgi · hekim hesabının açılış akışı ve panel adresi", "p", "note") %}Hekim paneline <a href="{{ cfg.links.doctor_login }}">dr.albert.health</a> adresinden giriş yapılır.{% endcall %}
+</div>
+</section>
+
+<section class="section section-tint" aria-labelledby="hastalar-baslik">
+<div class="wrap doctor-page-grid">
+<div>
+<p class="kicker">Bilmeniz gerekenler</p>
+<h2 id="hastalar-baslik">Hastalarınız için</h2>
+<ul class="checks" role="list">
+<li>{{ icon("check") }}<span>Program hastalar için ücretsizdir.</span></li>
+<li>{{ icon("check") }}<span>Program herkese açıktır; tedavi görmek ya da sizin yönlendirmeniz katılım şartı değildir.</span></li>
+{% call onay("Hukuk onayı", "li") %}{{ icon("check") }}<span>Hastanız neyi paylaşacağına kendisi karar verir.</span>{% endcall %}
+<li>{{ icon("check") }}<span>Albert sağlık hizmeti sunmaz; klinik kararlar hekime aittir.</span></li>
+</ul>
+</div>
+{{ panel("panel-wide", "(min-width: 1200px) 620px, (min-width: 640px) 90vw, 100vw") }}
+</div>
+</section>
+
+<section class="section" aria-labelledby="materyal-baslik">
+<div class="wrap narrow">
+<div class="material">
+<span class="card-ico">{{ icon("mail") }}</span>
+<div>
+<h2 id="materyal-baslik" class="h3like">Muayenehaneniz için QR kartı ve afiş</h2>
+<p>Hastalarınıza vermek üzere basılı QR kartı ve afiş talep etmek için bize yazın: <a href="mailto:{{ cfg.company.email }}?subject={{ 'Kilo Yönetimi Programı · materyal talebi'|urlencode }}">{{ cfg.company.email }}</a></p>
+</div>
+</div>
+<p class="note">{{ icon("info") }}<span>Programın hastalar için anlatıldığı sayfa: <a href="{{ root }}">Albert Kilo Yönetimi Programı</a></span></p>
+</div>
+</section>
+{% endblock %}

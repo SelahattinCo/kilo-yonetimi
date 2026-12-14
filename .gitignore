@@ -1,0 +1,6 @@
+_site/
+__pycache__/
+.DS_Store
+# Yerel tasarım kaynakları ve özel denetim listesi depoya girmez
+tools/screens/
+.yasakli-terimler

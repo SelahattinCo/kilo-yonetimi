@@ -1,0 +1,27 @@
+{% from "partials/macros.html" import onay with context %}
+<footer class="site-footer">
+<div class="wrap">
+<div class="footer-top">
+<a class="footer-logo" href="{{ root }}"><img src="{{ root }}assets/img/albert-health-white.svg" width="148" height="26" alt="Albert Health" loading="lazy" decoding="async"></a>
+<p class="disclaimer">Albert tıbbi tavsiye, tanı ya da tedavi sunmaz ve doktorunun yerine geçmez. Sağlığınla ilgili kararları doktorunla birlikte ver.</p>
+</div>
+<nav class="footer-nav" aria-label="Alt menü">
+<ul role="list">
+<li><a href="{{ root }}program-hakkinda/">Program hakkında</a></li>
+<li><a href="{{ root }}doktorlar-icin/">Doktorlar için</a></li>
+<li><a href="{{ cfg.links.privacy }}" hreflang="en">Gizlilik politikası <span class="lang">EN</span></a></li>
+<li><a href="{{ cfg.links.kvkk }}" hreflang="en">KVKK aydınlatma metni <span class="lang">EN</span></a></li>
+<li><a href="{{ cfg.links.terms }}" hreflang="en">Kullanım koşulları <span class="lang">EN</span></a></li>
+<li><a href="{{ cfg.links.contact }}" hreflang="en">İletişim <span class="lang">EN</span></a></li>
+<li><a href="{{ cfg.links.company }}">albert.health</a></li>
+{% if cfg.analytics.enabled %}<li><button class="linklike" type="button" data-consent-open>Çerez tercihleri</button></li>{% endif %}
+</ul>
+</nav>
+{% call onay("Karar bekliyor · sponsor beyanının metni ve yeri", "p", "sponsor") %}Bu program, iş ortaklarının desteğiyle ücretsiz sunulmaktadır.{% endcall %}
+<div class="footer-meta">
+<p>{{ cfg.company.legal_name }} · {{ cfg.company.address }} · <a href="mailto:{{ cfg.company.email }}">{{ cfg.company.email }}</a></p>
+<p>Son güncelleme: <time datetime="{{ last_updated_iso }}">{{ last_updated }}</time>{% call onay("Hukuk onayı · içerik sorumlusunun unvanı ve adı", "span") %} · İçerik sorumlusu: unvan, ad ve soyad eklenecek{% endcall %}</p>
+<p class="tm">App Store, Apple Inc.'in hizmet markasıdır. Google Play ve Google Play logosu Google LLC'nin ticari markalarıdır.</p>
+</div>
+</div>
+</footer>

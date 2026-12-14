@@ -1,0 +1,75 @@
+# Albert Kilo Yönetimi Programı · site ayarları
+#
+# Önizleme (GitHub Pages) ile yayın (albert.health) arasındaki farklar bu
+# dosyadan yönetilir. Yayına alırken `mode`, `site_url` ve gerekirse
+# `analytics` bölümünü değiştirmek yeterli.
+
+# preview  : arama motorlarına kapalı (noindex), üstte önizleme şeridi var,
+#            onay bekleyen metinler sayfada gizli durur ve ?inceleme=1 ile görünür.
+# production: onay bekleyen metinler HTML'e hiç yazılmaz, sayfalar indekslenir.
+mode = "preview"
+
+# Sonunda eğik çizgi olmadan. Kanonik adresler, paylaşım görseli ve QR
+# kodları bu adresten üretilir.
+site_url = "https://selahattinco.github.io/kilo-yonetimi"
+# Yayındaki hedef adres (yalnızca bilgi amaçlı; README'de anlatılıyor).
+production_url = "https://albert.health/tr/kilo-yonetimi"
+
+# Sayfa alt bilgisindeki "Son güncelleme" tarihi (GG.AA.YYYY).
+# Boş bırakılırsa derleme günü yazılır.
+last_updated = ""
+
+[program]
+name = "Albert Kilo Yönetimi Programı"
+app_name = "Albert Health"
+# Tek ve tutarlı tanım: her sayfada, mağaza açıklamasında ve basın
+# metinlerinde aynı cümle kullanılır (GEO planı, madde 1).
+definition = "Albert Kilo Yönetimi Programı, kilo ve ilerleme takibi, tedavi hatırlatmaları ve isteğe bağlı doktorla paylaşım sunan ücretsiz bir uygulama programıdır; Albert doktor ya da sağlık hizmeti sağlamaz."
+
+[links]
+# Bütün indirme butonları bu akıllı bağlantıya gider: uygulama yüklüyse
+# açar, yüklü değilse mağazaya götürür. Kampanya bilgisi sorgu
+# parametreleriyle (~channel, ~campaign, ~feature) eklenir.
+smart_link = "https://albert-v2.app.link/office"
+app_store = "https://apps.apple.com/tr/app/id6741836685"
+app_store_id = "6741836685"
+# App Store kampanya bağlantısı için sağlayıcı kodu (pt). Boşsa eklenmez.
+app_store_pt = ""
+google_play = "https://play.google.com/store/apps/details?id=v2.albert.health&hl=tr"
+company = "https://albert.health/"
+privacy = "https://albert.health/privacy-policy"
+kvkk = "https://albert.health/clarification-text"
+terms = "https://albert.health/terms-and-conditions"
+contact = "https://albert.health/contact"
+doctor_login = "https://dr.albert.health/"
+
+[company]
+legal_name = "Albert Sağlık Hizmetleri ve Ticaret A.Ş."
+address = "İçerenköy Mah. Kayışdağı Cad. Acıbadem Üniversitesi Tıp Fakültesi No:32-36C, Ataşehir/İstanbul"
+email = "info@albert.health"
+
+# Web analitiği. Açılırsa çerez bildirimi görünür; betik yalnızca
+# "Kabul et" seçilince yüklenir. Sağlık verisi hiçbir koşulda gönderilmez.
+[analytics]
+enabled = false
+script_src = ""      # ör. https://analytics.example.com/script.js
+connect_src = ""     # ör. https://analytics.example.com
+
+# Reklam testleri için başlık çeşitleri. Her biri /v/<anahtar>/ adresinde,
+# noindex ve kanonik adresi ana sayfa olarak üretilir.
+[[variants]]
+key = "m3"
+eyebrow = "Albert Kilo Yönetimi Programı · Ücretsiz"
+h1 = "Kilo yönetimi yolculuğunda yanında"
+
+[[variants]]
+key = "m4"
+eyebrow = "Albert Health uygulamasında"
+h1 = "Ücretsiz Kilo Yönetimi Programı"
+
+# M2 hukuk onayı bekliyor; onaylanınca `enabled = true` yapılır.
+[[variants]]
+key = "m2"
+enabled = false
+eyebrow = "Albert Kilo Yönetimi Programı · Ücretsiz"
+h1 = "Doktorun ilerlemeni kontroller arasında da görebilsin"

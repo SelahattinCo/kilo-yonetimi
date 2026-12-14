@@ -1,0 +1,84 @@
+{#- Ortak bileşenler. Sayfalar bunları `with context` ile içe aktarır. -#}
+
+{#- Onay bekleyen içerik. Önizlemede gizli (hidden) durur, ?inceleme=1 ile
+    sarı çerçeveyle görünür; yayın derlemesinde HTML'e hiç yazılmaz. -#}
+{% macro onay(note, tag="div", cls="") -%}
+{%- if not production -%}
+<{{ tag }} class="onay{% if cls %} {{ cls }}{% endif %}" data-onay="{{ note }}" hidden>{{ caller() }}</{{ tag }}>
+{%- endif -%}
+{%- endmacro %}
+
+{% macro icon(name, cls="ico") -%}
+<svg class="{{ cls }}" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+{%- if name == "check" %}<path d="M5 12.5l4.5 4.5L19 7.5"/>
+{%- elif name == "chart" %}<path d="M3.5 3.5v17h17"/><path d="M7.5 14.5l3.2-3.2 3 2.2 4.8-5"/>
+{%- elif name == "bell" %}<path d="M6 9a6 6 0 1 1 12 0c0 6.5 2.5 8.5 2.5 8.5h-17S6 15.5 6 9"/><path d="M10.2 20.5a2 2 0 0 0 3.6 0"/>
+{%- elif name == "camera" %}<path d="M3.5 8.5h3.2l1.8-2.8h7l1.8 2.8h3.2v10.8h-17z"/><circle cx="12" cy="13.6" r="3.4"/>
+{%- elif name == "flag" %}<path d="M5.5 21V3.5"/><path d="M5.5 4h12.5l-2.6 4.6 2.6 4.6H5.5"/>
+{%- elif name == "share-doc" %}<circle cx="9" cy="8" r="3.6"/><path d="M2.8 20a6.2 6.2 0 0 1 12.4 0"/><path d="M18.5 8.5v6M15.5 11.5h6"/>
+{%- elif name == "share" %}<circle cx="18" cy="5.5" r="2.7"/><circle cx="6" cy="12" r="2.7"/><circle cx="18" cy="18.5" r="2.7"/><path d="M8.4 13.3l7.2 3.9M15.6 6.8l-7.2 3.9"/>
+{%- elif name == "clipboard" %}<rect x="5.5" y="4.5" width="13" height="16.5" rx="2.2"/><path d="M9 4.5V3h6v1.5M9 10h6M9 14h4"/>
+{%- elif name == "stetho" %}<path d="M6 3.5v5.5a4 4 0 0 0 8 0V3.5"/><path d="M10 13v2.2a4.8 4.8 0 0 0 9.6 0V13"/><circle cx="19.6" cy="11" r="2"/>
+{%- elif name == "sprout" %}<path d="M12 21v-8"/><path d="M12 13c0-4.2 3-7 8-7 0 4.2-3 7-8 7z"/><path d="M12 15.5c0-3.2-2.2-5.5-6.5-5.5 0 3.2 2.2 5.5 6.5 5.5z"/>
+{%- elif name == "lock" %}<rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/>
+{%- elif name == "info" %}<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><path d="M12 7.6h.01"/>
+{%- elif name == "arrow" %}<path d="M5 12h14"/><path d="M13 6l6 6-6 6"/>
+{%- elif name == "phone" %}<rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.2h2"/>
+{%- elif name == "mail" %}<rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/>
+{%- elif name == "qr" %}<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z"/><path d="M14 14h2v2h-2zM18 14h2M14 18h2M18 18h2v2"/>
+{%- endif -%}
+</svg>
+{%- endmacro %}
+
+{#- Akıllı bağlantıya giden ana buton. href JS'siz de çalışır; JS kampanya
+    bilgisini (utm_*, k) ekleyerek yeniden kurar. -#}
+{% macro cta(placement, label="Uygulamayı ücretsiz indir", cls="btn btn-primary btn-lg") -%}
+<a class="{{ cls }}" href="{{ smart_link(placement) }}" data-cta data-placement="{{ placement }}" data-track="cta_store_click">{{ label }}</a>
+{%- endmacro %}
+
+{#- Resmî Türkçe mağaza rozetleri. filter: mobilde yalnızca cihaza uygun
+    rozet görünür. direct: her zaman doğrudan mağazaya gider (/basla/). -#}
+{% macro badges(placement, filter=True, direct=False) -%}
+<div class="badges{% if filter %} badges-filter{% endif %}">
+<a class="badge badge-apple" href="{{ store_url('apple', placement) }}" data-store="apple" data-placement="{{ placement }}" data-track="cta_store_click"{% if direct %} data-direct{% endif %}><img src="{{ root }}assets/badges/app-store-tr.svg" width="182" height="48" alt="App Store'dan indirin"></a>
+<a class="badge badge-google" href="{{ store_url('google', placement) }}" data-store="google" data-placement="{{ placement }}" data-track="cta_store_click"{% if direct %} data-direct{% endif %}><img src="{{ root }}assets/badges/google-play-tr.webp" width="162" height="48" alt="Google Play'den indirin"></a>
+</div>
+{%- endmacro %}
+
+{#- Masaüstü için QR kartı: telefonla okutulunca /basla/?k=<kaynak> açılır. -#}
+{% macro qr_card(k, placement, title="Bilgisayardaysan telefonunla okut", text="Telefonunun kamerasıyla okut, uygulamayı ücretsiz indir.", show_badges=True) -%}
+<div class="qr-card d-only">
+<img class="qr-img" src="{{ root }}assets/img/qr-{{ k }}.svg" width="120" height="120" alt="Albert Health uygulamasının indirme sayfasına giden QR kod" loading="lazy" decoding="async">
+<div class="qr-copy">
+<p class="qr-title">{{ title }}</p>
+<p class="qr-text">{{ text }}</p>
+{% if show_badges %}{{ badges(placement, filter=False) }}{% endif %}
+</div>
+</div>
+{%- endmacro %}
+
+{#- Telefon çerçevesinde uygulama ekranı (440×956 kaynak). -#}
+{% macro phone(slug, alt, cls="", eager=False, sizes="(min-width: 900px) 300px, 240px") -%}
+<div class="phone{% if cls %} {{ cls }}{% endif %}">
+<img src="{{ root }}assets/img/{{ slug }}-300.webp" srcset="{{ root }}assets/img/{{ slug }}-300.webp 300w, {{ root }}assets/img/{{ slug }}-600.webp 600w" sizes="{{ sizes }}" width="300" height="652" alt="{{ alt }}"{% if eager %} fetchpriority="high"{% else %} loading="lazy"{% endif %} decoding="async">
+</div>
+{%- endmacro %}
+
+{#- Hekim paneli görseli: mobilde dar, geniş ekranda tam kırpma. -#}
+{% macro panel(cls="", sizes_wide="(min-width: 1200px) 640px, (min-width: 640px) 90vw, 100vw") -%}
+<figure class="browser{% if cls %} {{ cls }}{% endif %}">
+<div class="browser-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+<picture>
+<source media="(min-width: 640px)" srcset="{{ root }}assets/img/hekim-paneli-800.webp 800w, {{ root }}assets/img/hekim-paneli-1600.webp 1600w" sizes="{{ sizes_wide }}" width="800" height="335">
+<img src="{{ root }}assets/img/hekim-paneli-dar-400.webp" srcset="{{ root }}assets/img/hekim-paneli-dar-400.webp 400w, {{ root }}assets/img/hekim-paneli-dar-800.webp 800w" sizes="90vw" width="400" height="334" alt="Hekim paneli örneği: Kilo Yönetimi programındaki hastaların son kilo, VKİ ve kayıt düzeni bilgilerini gösteren liste" loading="lazy" decoding="async">
+</picture>
+<figcaption>Hekim panelinden bir ekran · örnek veriler</figcaption>
+</figure>
+{%- endmacro %}
+
+{% macro faq_item(item) -%}
+<details class="faq-item"{% if item.open %} open{% endif %}>
+<summary><h3>{{ item.q }}</h3><span class="faq-sign" aria-hidden="true"></span></summary>
+<div class="faq-a"><p>{{ item.a }}</p></div>
+</details>
+{%- endmacro %}

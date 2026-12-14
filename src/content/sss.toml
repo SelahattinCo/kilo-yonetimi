@@ -1,0 +1,59 @@
+# Sıkça sorulan sorular (ana sayfa).
+#
+# onay: boşsa yanıt yayına hazırdır. Doluysa yanıt onay bekliyordur:
+# önizlemede gizli durur (?inceleme=1 ile görünür), yayın derlemesine
+# hiç girmez ve yapılandırılmış veriye (FAQPage) eklenmez.
+# Yanıtlarda ilk cümle soruyu doğrudan yanıtlar (GEO planı, madde 3).
+
+[[sss]]
+q = "Albert Kilo Yönetimi Programı ücretsiz mi?"
+a = "Evet. Uygulamayı indirmek ve Kilo Yönetimi Programı'na katılmak ücretsizdir."
+open = true
+
+[[sss]]
+q = "Neden ücretsiz?"
+a = "Program Albert tarafından geliştirildi ve iş ortaklarının desteğiyle ücretsiz sunuluyor. Kişisel verilerin bu iş ortaklarıyla paylaşılmaz."
+onay = "Hukuk onayı · sponsor beyanı kararına bağlı"
+
+[[sss]]
+q = "Tedavi görmüyorum, programı kullanabilir miyim?"
+a = "Evet. Program kilo yönetimi sürecindeki herkese açıktır. Tedavi görmen, tanı almış olman ya da doktor yönlendirmesi gerekmez."
+
+[[sss]]
+q = "Doktorum yoksa ne olur?"
+a = "Programı doktor bağlantısı olmadan da kullanabilirsin. İstersen daha sonra doktorunu davet edebilir ya da verilerini paylaşabilirsin."
+
+[[sss]]
+q = "Albert bana doktor sağlıyor mu?"
+a = "Hayır. Albert doktor ya da sağlık hizmeti sağlamaz. Uygulama, verilerini kendi doktorunla paylaşmanı kolaylaştırır."
+
+[[sss]]
+q = "Bir diyet uygulaması mı?"
+a = "Hayır. Albert sana hazır bir diyet listesi vermez. Kilonu ve alışkanlıklarını takip etmene, hatırlatmalar kurmana ve dilersen doktorunla paylaşmana yardımcı olur."
+
+[[sss]]
+q = "Verilerimi kim görebilir?"
+a = "Verilerini sen görürsün. Doktorunla paylaşmayı seçersen, paylaştığın doktor da görebilir. Sağlık verilerin reklam amacıyla kullanılmaz."
+onay = "Hukuk onayı · gizlilik politikasıyla birebir uyum"
+
+[[sss]]
+q = "Albert tedavimin yerine geçer mi?"
+a = "Hayır. Albert tanı koymaz, tedavi önermez ve doktorunun yerine geçmez. Tedavinle ilgili kararları doktorunla birlikte ver."
+
+[[sss]]
+q = "Programa nasıl katılırım?"
+a = "Bu sayfadaki butonla uygulamayı indir. Açtığında Kilo Yönetimi Programı seni karşılar; “Programa Katıl”a dokun, telefon numaranla hesabını oluştur ve birkaç soruyu yanıtla. Davet kodu gerekmez."
+
+[[sss]]
+q = "Doktorumu nasıl davet ederim?"
+a = "Uygulamadaki davet özelliğiyle doktoruna davet gönderirsin. Doktorun daveti kabul ettiğinde paylaştığın verileri görebilir."
+onay = "Eksik bilgi · davet akışının adımları"
+
+[[sss]]
+q = "Hangi telefonlarda kullanabilirim?"
+a = "iPhone'da App Store'dan, Android telefonlarda Google Play'den indirebilirsin."
+
+[[sss]]
+q = "e-Nabız'dan farkı ne?"
+a = "e-Nabız, sağlık kuruluşlarındaki kayıtlarını görmeni sağlar. Albert ise günlük takip, hatırlatma ve doktorunla paylaşım için kullandığın bir uygulamadır; e-Nabız'ın yerine geçmez."
+onay = "Hukuk onayı"

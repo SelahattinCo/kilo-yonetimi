@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import onay, icon, cta, qr_card with context %}
+{% block main %}
+<article class="article" aria-labelledby="baslik">
+<div class="wrap narrow">
+<nav class="crumbs" aria-label="Sayfa konumu"><ol role="list"><li><a href="{{ root }}">Kilo Yönetimi Programı</a></li><li><span aria-current="page">Program hakkında</span></li></ol></nav>
+<h1 id="baslik">Albert Kilo Yönetimi Programı hakkında</h1>
+<p class="lead">{{ cfg.program.definition }}</p>
+
+<nav class="toc" aria-label="Bu sayfada">
+<p class="toc-title">Bu sayfada</p>
+<ol role="list">
+<li><a href="#kim">Programı kim geliştiriyor?</a></li>
+<li><a href="#ne-yapar">Program ne yapar?</a></li>
+<li><a href="#ne-yapmaz">Program ne yapmaz?</a></li>
+<li><a href="#kimler">Kimler katılabilir?</a></li>
+<li><a href="#ucretsiz">Program nasıl ücretsiz sunuluyor?</a></li>
+<li><a href="#veriler">Verilerin nasıl kullanılıyor?</a></li>
+<li><a href="#site">Bu site hangi verileri topluyor?</a></li>
+<li><a href="#iletisim">İletişim</a></li>
+</ol>
+</nav>
+
+<h2 id="kim">Programı kim geliştiriyor?</h2>
+<p>Program, {{ cfg.company.legal_name }} tarafından geliştirildi ve Albert'e aittir. Program, mağazalarda {{ cfg.program.app_name }} adıyla yer alan uygulamanın içinde sunulur.</p>
+
+<h2 id="ne-yapar">Program ne yapar?</h2>
+<ul class="checks" role="list">
+<li>{{ icon("check") }}<span>Kilonu, bel çevreni ve diğer sağlık ölçümlerini kaydetmeni, değişimi grafikte görmeni sağlar.</span></li>
+<li>{{ icon("check") }}<span>Tedavin, ölçümlerin ve düzenli yapman gerekenler için hatırlatma kurmanı sağlar.</span></li>
+<li>{{ icon("check") }}<span>Öğünlerini fotoğrafla kaydetmeni, adımlarını telefonunun sağlık uygulamasından almanı sağlar.</span></li>
+<li>{{ icon("check") }}<span>Her hafta kısa okumalar ve küçük görevler sunar; içerikler obezite, beslenme, hareket ve tedavi sürecini anlatır.</span></li>
+<li>{{ icon("check") }}<span>Dilersen verilerini kendi doktorunla paylaşmanı ya da doktorunu Albert'e davet etmeni sağlar.</span></li>
+</ul>
+
+<h2 id="ne-yapmaz">Program ne yapmaz?</h2>
+<ul class="dashes" role="list">
+<li>Albert doktor ya da sağlık hizmeti sağlamaz.</li>
+<li>Albert tanı koymaz, tedavi önermez ve doktorunun yerine geçmez. Tedavinle ilgili kararları doktorunla birlikte ver.</li>
+<li>Albert sana hazır bir diyet listesi vermez.</li>
+</ul>
+
+<h2 id="kimler">Kimler katılabilir?</h2>
+<p>Program kilo yönetimi sürecindeki herkese açıktır. Tedavi görmen, tanı almış olman ya da doktor yönlendirmesi gerekmez; doktorun yoksa da programı kullanabilirsin.</p>
+{% call onay("Karar bekliyor · yaş sınırı ve mağaza yaş derecelendirmesiyle uyum", "p") %}Program 18 yaş ve üzerindeki kişiler içindir.{% endcall %}
+
+<h2 id="ucretsiz">Program nasıl ücretsiz sunuluyor?</h2>
+<p>Uygulamayı indirmek ve programa katılmak ücretsizdir.</p>
+{% call onay("Hukuk onayı · sponsor beyanı kararına bağlı", "p") %}Program Albert tarafından geliştirildi ve iş ortaklarının desteğiyle ücretsiz sunuluyor. Kişisel verilerin bu iş ortaklarıyla paylaşılmaz.{% endcall %}
+
+{% call onay("Karar bekliyor · içerik ve tıbbi inceleme ilkelerinin metni", "div") %}
+<h2 id="icerik">İçerikler nasıl hazırlanıyor?</h2>
+<p>Uygulamadaki içerikler güncel kaynaklara dayanır ve yayımlanmadan önce hekim incelemesinden geçer. Her içerikte son güncelleme tarihi yer alır.</p>
+{% endcall %}
+
+<h2 id="veriler">Verilerin nasıl kullanılıyor?</h2>
+<p>Doktorunla paylaşım isteğe bağlıdır; paylaşmayı sen başlatırsın. Uygulamadaki verilerinin nasıl işlendiğini Albert'in <a href="{{ cfg.links.privacy }}" hreflang="en">gizlilik politikası</a> ve <a href="{{ cfg.links.kvkk }}" hreflang="en">KVKK aydınlatma metni</a> anlatır.</p>
+{% call onay("Hukuk ve BT onayı · gizlilik politikasıyla birebir uyum", "ul", "dashes") %}<li>Sağlık verilerin reklam amacıyla kullanılmaz ve reklam şirketleriyle paylaşılmaz.</li><li>Verilerin Türkiye'deki sunucularda saklanır.</li><li>Hesabını uygulamanın ayarlarından istediğin zaman silebilirsin.</li>{% endcall %}
+
+<h2 id="site">Bu site hangi verileri topluyor?</h2>
+<p>Bu sitede form yok; sayfayı gezerken senden ad, telefon numarası ya da sağlık bilgisi istenmez. {% if cfg.analytics.enabled %}Siteyi nasıl kullandığını anlamamıza yardımcı olan analitik çerezler yalnızca izin verirsen kullanılır.{% else %}Site analitik ya da reklam çerezi kullanmaz.{% endif %}</p>
+<p>İndirme butonları, uygulama yüklüyse uygulamayı, yüklü değilse mağazayı açan bir akıllı bağlantı üzerinden çalışır. Uygulamanın hangi kanaldan indirildiğini ölçebilmek için bağlantıya kaynak ve kampanya adı gibi etiketler eklenir.</p>
+
+<h2 id="iletisim">İletişim</h2>
+<p>{{ cfg.company.legal_name }}<br>{{ cfg.company.address }}<br><a href="mailto:{{ cfg.company.email }}">{{ cfg.company.email }}</a></p>
+
+<aside class="cta-box" aria-label="Uygulamayı indir">
+<p class="cta-box-title">Programı denemek ister misin?</p>
+<p>Uygulamayı ücretsiz indir, telefon numaranla hesabını oluştur ve programa katıl.</p>
+<div class="m-only">{{ cta("hakkinda") }}</div>
+{{ qr_card("web-hakkinda", "hakkinda-desktop") }}
+</aside>
+</div>
+</article>
+{% endblock %}
