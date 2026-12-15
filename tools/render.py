@@ -8,6 +8,8 @@ Gerekenler: Google Chrome, cwebp, ffmpeg.
 
     python3 tools/render.py            # hepsi
     python3 tools/render.py screens    # yalnızca uygulama ekranları
+    python3 tools/render.py screens:ekran-hareket   # tek ekran
+    python3 tools/render.py captures   # fotoğraflı ekranlar (tools/captures/)
     python3 tools/render.py og icons   # paylaşım görseli ve simgeler
 """
 from __future__ import annotations
@@ -41,7 +43,17 @@ PHONE_SCREENS = [
     ("Ekran-Kilo-Grafik.dc.html", "ekran-kilo", "#000000"),
     ("Ekran-Hatirlatici.dc.html", "ekran-hatirlatici", "#000000"),
     ("Ekran-Ogun-Kaydi.dc.html", "ekran-ogun", "#FFFFFF"),
+    ("Ekran-Hareket.dc.html", "ekran-hareket", "#000000"),
 ]
+
+# Ekran tuvalinden daha önce görüntüye çevrilmiş çizimler (880×1912, durum çubuğu
+# boş bırakılmış). Fotoğraflı ekranlar bu yolla alınır; yalnızca 9:41 durum çubuğu
+# eklenir, ekranın kendisine dokunulmaz. Kaynaklar tools/captures/ altındadır.
+CAPTURES = [
+    ("Yolculugum-A2-IcerikIrade.webp", "ekran-icerik", "#FFFFFF"),
+    ("Yolculugum-A3-TebriklerIrade.webp", "ekran-gorev", "#FFFFFF"),
+]
+CAPTURE_DIR = ROOT / "tools" / "captures"
 PHONE_WIDTHS = (300, 600)  # 1x ve 2x; telefon çerçevesindeki görüntü 300 px
 
 
@@ -83,18 +95,23 @@ def prepare(src: Path, work: Path, status_color: str | None) -> Path:
     return out
 
 
-def screens() -> None:
+def screens(only: set[str] | None = None) -> None:
+    """Ekranları üretir. only verilirse yalnızca o adlardaki ekranlar (hekim paneli hariç)."""
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
         shutil.copytree(SCREENS / "assets", work / "assets")
         shutil.copy(OUT / "albert-health.svg", work / "assets" / "albert-health.svg")
         for name, slug, color in PHONE_SCREENS:
+            if only and slug not in only:
+                continue
             html = prepare(SCREENS / name, work, color)
             png = work / f"{slug}.png"
             chrome_shot(html, png, 440, 956, scale=2)
             for wdt in PHONE_WIDTHS:
                 to_webp(png, OUT / f"{slug}-{wdt}.webp", wdt)
             print("ekran:", slug)
+        if only:
+            return
         # Hekim paneli: yalnızca ana içerik alanı (sol menü kırpılır).
         html = prepare(SCREENS / "Ekran-Doktor-Paneli.dc.html", work, None)
         png = work / "panel.png"
@@ -112,6 +129,25 @@ def screens() -> None:
         if os.environ.get("KEEP_PNG"):
             shutil.copy(png, ROOT / "tools" / "panel-full.png")
         print("ekran: hekim-paneli")
+
+
+def captures() -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        work = Path(tmp)
+        for name, slug, color in CAPTURES:
+            shutil.copy(CAPTURE_DIR / name, work / name)
+            html = work / f"{slug}.html"
+            html.write_text(
+                '<!doctype html><meta charset="utf-8"><style>html,body{margin:0}'
+                'div{position:relative;width:440px;height:956px;overflow:hidden}'
+                'img{display:block;width:440px;height:956px}</style>'
+                f'<div><img src="{name}" alt="">{STATUS_BAR.format(c=color)}</div>',
+                encoding="utf-8")
+            png = work / f"{slug}.png"
+            chrome_shot(html, png, 440, 956, scale=2)
+            for wdt in PHONE_WIDTHS:
+                to_webp(png, OUT / f"{slug}-{wdt}.webp", wdt)
+            print("ekran:", slug)
 
 
 def og() -> None:
@@ -145,6 +181,10 @@ def icons() -> None:
 
 
 if __name__ == "__main__":
-    jobs = sys.argv[1:] or ["screens", "og", "icons"]
+    jobs = sys.argv[1:] or ["screens", "captures", "og", "icons"]
     for job in jobs:
-        {"screens": screens, "og": og, "icons": icons}[job]()
+        name, _, arg = job.partition(":")
+        if name == "screens" and arg:
+            screens(set(arg.split(",")))  # ör. screens:ekran-hareket
+        else:
+            {"screens": screens, "captures": captures, "og": og, "icons": icons}[name]()

@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "partials/macros.html" import onay, icon, cta, badges, qr_card, phone, panel, faq_item with context %}
+{% from "partials/macros.html" import onay, icon, cta, badges, qr_card, phone, tour, panel, faq_item with context %}
 {% block main %}
 
 {# 1 · İlk ekran: ne olduğu, kime ne sağladığı, ücretsiz olduğu ve ilk eylem #}
@@ -18,7 +18,7 @@
 <li>{{ icon("check") }}iPhone ve Android</li>
 </ul>
 {{ qr_card("web-ilk-ekran", "hero-desktop") }}
-{% call onay("Eksik bilgi · belgenin kapsamı ve tarihi", "p", "trust-line") %}{{ icon("lock") }}Albert, ISO 27001 bilgi güvenliği sertifikasına sahiptir.{% endcall %}
+<p class="trust-line">{{ icon("lock") }}<span>Albert'in bilgi güvenliği ve kişisel veri yönetimi sistemleri <a href="#belgeler">ISO/IEC 27001 ve ISO/IEC 27701 sertifikalıdır</a>.</span></p>
 </div>
 <div class="hero-visual">
 <div class="halo" aria-hidden="true"></div>
@@ -66,20 +66,24 @@
 <h2 id="program-baslik">Uygulamada neler var?</h2>
 <p class="section-lead">Albert Kilo Yönetimi Programı, Albert Health uygulamasının içinde yer alan ücretsiz bir programdır. Kilonu, ölçümlerini, öğünlerini ve hareketini tek yerde kaydeder, hatırlatmalar kurarsın.</p>
 <ul class="features" role="list">
-<li><span class="f-ico">{{ icon("chart") }}</span><div><h3>Kilo ve ölçümler</h3><p>Kilonu ve bel çevreni kaydet, değişimi grafikte gör.</p></div></li>
-<li><span class="f-ico">{{ icon("bell") }}</span><div><h3>Hatırlatmalar</h3><p>Tedavin, ölçümlerin ve düzenli yapman gerekenler için hatırlatma kur; zamanı gelince uygulama sana haber versin.</p></div></li>
-<li><span class="f-ico">{{ icon("camera") }}</span><div><h3>Öğün ve hareket kaydı</h3><p>Öğünlerini fotoğrafla kaydet, adımlarını telefonunun sağlık uygulamasından al.{% call onay("Eksik bilgi · fotoğraftan kalori tahmini ekran görüntüsüyle teyit edilmeli", "span") %} Fotoğraftan kalori tahmini de görebilirsin.{% endcall %}</p></div></li>
-<li><span class="f-ico">{{ icon("flag") }}</span><div><h3>Haftalık küçük adımlar</h3><p>Her hafta kısa okumalar ve küçük görevlerle kendi hızında ilerle; içerikler obezite, beslenme, hareket ve tedavi sürecini anlatır.</p></div></li>
+<li data-tour-to="0"><span class="f-ico">{{ icon("chart") }}</span><div><h3>Kilo ve ölçümler</h3><p>Kilonu ve bel çevreni kaydet, değişimi grafikte gör.</p></div></li>
+<li data-tour-to="1"><span class="f-ico">{{ icon("bell") }}</span><div><h3>Hatırlatmalar</h3><p>Tedavin, ölçümlerin ve düzenli yapman gerekenler için hatırlatma kur; zamanı gelince uygulama sana haber versin.</p></div></li>
+<li data-tour-to="2 3"><span class="f-ico">{{ icon("camera") }}</span><div><h3>Öğün ve hareket kaydı</h3><p>Öğünlerini fotoğrafla kaydet, adımlarını telefonunun sağlık uygulamasından al.{% call onay("Eksik bilgi · fotoğraftan kalori tahmini ekran görüntüsüyle teyit edilmeli", "span") %} Fotoğraftan kalori tahmini de görebilirsin.{% endcall %}</p></div></li>
+<li data-tour-to="4 5"><span class="f-ico">{{ icon("flag") }}</span><div><h3>Haftalık küçük adımlar</h3><p>Her hafta kısa okumalar ve küçük görevlerle kendi hızında ilerle; içerikler obezite, beslenme, hareket ve tedavi sürecini anlatır.</p></div></li>
 <li><span class="f-ico">{{ icon("share-doc") }}</span><div><h3>Doktorunla paylaşım</h3><p>Dilersen verilerini kendi doktorunla paylaş ya da doktorunu Albert'e davet et. <a href="#doktor">Nasıl çalışır?</a></p></div></li>
 </ul>
 <div class="m-only">{{ cta("features") }}</div>
 </div>
 <div class="feature-visual">
-<figure class="phones">
-{{ phone("ekran-hatirlatici", "Hatırlatıcı kurma ekranı: her gün 08.00 ve 20.00 için iki hatırlatma", "phone-back", sizes="(min-width: 900px) 250px, 170px") }}
-{{ phone("ekran-ogun", "Öğün kaydı ekranı: öğle yemeğinin fotoğrafı, not alanı ve öğün tarihi", "phone-front", sizes="(min-width: 900px) 270px, 190px") }}
-<figcaption class="visual-note">Uygulama ekranları · örnek veriler</figcaption>
-</figure>
+{# Ekranlar, ekip ekran tuvalindeki gerçek uygulama ekranlarıdır (tools/render.py). #}
+{{ tour([
+  {"slug": "ekran-kilo", "label": "Kilo", "alt": "Sağlık Ölçümlerim ekranı: haftalık kilo grafiği ve 89,4 kg, 89,7 kg, 89,5 kg kayıtları"},
+  {"slug": "ekran-hatirlatici", "label": "Hatırlatma", "alt": "Hatırlatıcı kurma ekranı: her gün 08.00 ve 20.00 için iki hatırlatma"},
+  {"slug": "ekran-ogun", "label": "Öğün", "alt": "Öğün kaydı ekranı: öğle yemeğinin fotoğrafı, not alanı ve öğün tarihi"},
+  {"slug": "ekran-hareket", "label": "Hareket", "alt": "Aktiviteler ekranı: 15 dakikalık yürüyüş 82 kcal, iki 30 dakikalık koşu 460'ar kcal ve Yeni Ekle düğmesi"},
+  {"slug": "ekran-icerik", "label": "Okuma", "alt": "Haftalık okuma ekranı: kilo alımının biyolojisini anlatan “Neden Sadece İrade Değil” başlıklı kısa içerik"},
+  {"slug": "ekran-gorev", "label": "Görev", "alt": "Görev tamamlandı ekranı: “Tebrikler! Bu görevi tamamladın.” mesajı ve tamamlanan okuma kartı"},
+]) }}
 </div>
 </div>
 </section>
@@ -136,15 +140,17 @@
 <li>{{ icon("check") }}<span>Bu sitede form yok; sayfayı gezerken senden kişisel bilgi istenmez.</span></li>
 </ul>
 <p class="inline-links"><a href="{{ cfg.links.privacy }}" hreflang="en">Gizlilik politikası</a><a href="{{ cfg.links.kvkk }}" hreflang="en">KVKK aydınlatma metni</a><a href="{{ root }}program-hakkinda/#veriler">Verilerin nasıl kullanılıyor?</a></p>
-{% call onay("Eksik bilgi · her belgenin kapsamı, geçerlilik tarihi ve numarası", "div", "docs-card") %}
+<div class="docs-card" id="belgeler">
 <h3>Belgeler</h3>
 <dl class="docs">
-<div><dt>ISO 27001</dt><dd>Bilgi güvenliğinin yönetimi için uluslararası standart.</dd></div>
-<div><dt>ISO 27701</dt><dd>Kişisel verilerin gizliliğinin yönetimi için uluslararası standart.</dd></div>
-<div><dt>ISO 13485</dt><dd>Tıbbi cihaz yazılımı geliştiren kuruluşlar için kalite yönetimi standardı.</dd></div>
-<div><dt>Sağlık Bakanlığı kaydı</dt><dd>Kaydın adı ve numarası eklenecek.</dd></div>
+{% for c in cfg.certificates %}
+<div><dt>{{ c.standard }} · {{ c.title }}</dt><dd>{{ c.scope }}</dd><dd class="docs-meta">Sertifika no {{ c.number }} · Düzenlenme {{ c.issued }} · Bitiş {{ c.cycle_end }} (gözetim denetimleri olumlu sonuçlandıkça)</dd></div>
+{% endfor %}
+{% call onay("Eksik bilgi · belgenin kapsamı, geçerlilik tarihi ve numarası", "div") %}<dt>ISO 13485</dt><dd>Tıbbi cihaz yazılımı geliştiren kuruluşlar için kalite yönetimi standardı.</dd>{% endcall %}
+{% call onay("Eksik bilgi · kaydın adı ve numarası", "div") %}<dt>Sağlık Bakanlığı kaydı</dt><dd>Kaydın adı ve numarası eklenecek.</dd>{% endcall %}
 </dl>
-{% endcall %}
+<p class="docs-note">Sertifikalar {{ cfg.company.legal_name }} adına düzenlenmiştir.</p>
+</div>
 </div>
 </div>
 </section>

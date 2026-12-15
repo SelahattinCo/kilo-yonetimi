@@ -48,6 +48,33 @@ legal_name = "Albert Sağlık Hizmetleri ve Ticaret A.Ş."
 address = "İçerenköy Mah. Kayışdağı Cad. Acıbadem Üniversitesi Tıp Fakültesi No:32-36C, Ataşehir/İstanbul"
 email = "info@albert.health"
 
+# Sertifikalar: ana sayfadaki "Belgeler" kartında ve ilk ekrandaki güven
+# satırında gösterilir. Bilgiler belgenin kendisinden alınır:
+#   issued      = "Belge Düzenleme Tarihi"
+#   valid_until = "Geçerlilik Tarihi" (bir sonraki gözetim denetimine kadar)
+#   cycle_end   = "Bitiş tarihi" (3 yıllık belge döneminin sonu)
+# valid_until geçince derleme durur: gözetim denetiminin sonucu teyit edilip
+# yenilenen belgedeki tarih yazılmadan site yayınlanmaz.
+# Kapsam metni belgedeki kapsamın uygulamayı ilgilendiren kısmıdır; belgedeki
+# tam kapsam tele sağlık operasyonlarını da sayar.
+[[certificates]]
+standard = "ISO/IEC 27001:2022"
+title = "Bilgi güvenliği yönetim sistemi"
+scope = "Kapsamı, yazılım geliştirme ile web ve mobil uygulama servislerinin bilgi güvenliğini de içerir."
+number = "01.26.549.20254.T"
+issued = "13.04.2026"
+valid_until = "13.04.2027"
+cycle_end = "13.04.2029"
+
+[[certificates]]
+standard = "ISO/IEC 27701:2019"
+title = "Kişisel veri yönetim sistemi"
+scope = "Kapsamı, yazılım geliştirme ile web ve mobil uygulama servislerindeki kişisel verilerin güvenliğini de içerir."
+number = "02.26.549.25242.T"
+issued = "13.04.2026"
+valid_until = "13.04.2027"
+cycle_end = "13.04.2029"
+
 # Web analitiği. Açılırsa çerez bildirimi görünür; betik yalnızca
 # "Kabul et" seçilince yüklenir. Sağlık verisi hiçbir koşulda gönderilmez.
 [analytics]

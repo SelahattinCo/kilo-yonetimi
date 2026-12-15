@@ -35,16 +35,37 @@ python -m http.server -d _site 8000  # yerelde açmak için
 
 Depoya girmemesi gereken ek terimler için kök dizine `.yasakli-terimler` dosyası eklenebilir (her satıra bir düzenli ifade; `.gitignore` içindedir).
 
+## Ekip incelemesi (yorumlu kopya)
+
+Ekip sitenin üzerine doğrudan yorum bırakabilsin diye sitenin bir inceleme kopyası claude.ai'de, kuruluşa açık bir sayfa olarak yayımlanır. Yorumları claude.ai saklar; ekip üyeleri kuruluş hesaplarıyla yorum yazar, yanıtlar ve kapatır.
+
+```bash
+python build.py --review   # _review/ klasörüne inceleme kopyasını üretir
+```
+
+İnceleme kopyasının yayındaki siteden farkları:
+
+- Üstte ekip şeridi var: bütün sayfalar (başlık testleri ve 404 dahil), sayfanın amacı, onay bekleyen metinleri gösterip gizleyen anahtar ve sayfanın arama ve paylaşım metinleri.
+- Onay bekleyen metinler varsayılan olarak görünür.
+- Sağ alttaki **Yorum bırak** düğmesi sayfada tıklanan öğeye yorum kutusu açar. Kartlar, adımlar, SSS maddeleri gibi bloklar tek parça yorum hedefidir. Metin seçince çıkan **Yorum yap** düğmesi claude.ai'nin kendisinindir.
+- Yorum kutusu açılınca claude.ai yorum moduna geçer ve bu modda bağlantılar çalışmaz; sağ üstteki yorum simgesiyle moddan çıkılır.
+- `/basla/` sayfası telefonda mağazaya yönlendirmez, paylaş düğmesi doğrudan WhatsApp bağlantısını açar.
+- İçerik güvenliği politikası (CSP) yoktur, iç bağlantılar `index.html` dosyalarına gider (claude.ai'nin sayfayı çalıştırabilmesi için).
+
+Metinler değişince `python build.py --review` yeniden çalıştırılır ve `_review/` içindeki değişen dosyalar aynı claude.ai sayfasına yeniden yayımlanır; yorumlar yerinde kalır. Sayfanın yapısı çok değişirse eski yorumların işaretleri kayabilir.
+
 ## Ayarlar
 
 | Dosya | Ne için |
 |---|---|
-| `site.toml` | Mod, adresler, mağaza ve akıllı bağlantılar, şirket bilgileri, analitik, başlık çeşitleri |
+| `site.toml` | Mod, adresler, mağaza ve akıllı bağlantılar, şirket bilgileri, sertifikalar, analitik, başlık çeşitleri |
 | `src/content/sss.toml` | Sıkça sorulan sorular ve onay durumları |
 | `src/templates/` | Sayfa şablonları (Jinja2) |
 | `src/assets/css/site.css` | Tasarım; derlemede her sayfaya gömülür |
 | `src/assets/js/head.js` | Sayfa çizilmeden önce çalışan küçük betik (cihaz ve inceleme modu) |
 | `src/assets/js/site.js` | İndirme bağlantıları, yapışkan buton, paylaşım, `/basla/` yönlendirmesi |
+
+Sertifikaların gözetim tarihi (`valid_until`) geçince derleme durur; gözetim denetiminin sonucu teyit edilip yenilenen belgedeki tarih yazılınca yayın yeniden açılır.
 
 ## Onay bekleyen metinler
 
@@ -73,6 +94,10 @@ SSS'de aynı işi `sss.toml` içindeki `onay` alanı görür; onay bekleyen soru
 ## Görseller
 
 Uygulama ekranları, hekim paneli görüntüsü, paylaşım görseli ve simgeler `tools/render.py` ile (Google Chrome, `cwebp`, `ffmpeg`) üretilip `src/assets/img/` altına eklenmiştir; CI bunları yeniden üretmez. Ekran kaynakları tasarım kitaplığındadır ve bu depoda yer almaz. Ekranlardaki bütün veriler örnektir.
+
+Ana sayfadaki "Uygulamada neler var?" bölümü, altı gerçek uygulama ekranını tek telefon çerçevesinde sırayla gösterir (Kilo, Hatırlatma, Öğün, Hareket, Okuma, Görev). Ekranlar kendiliğinden 4,5 saniyede bir değişir; bölüm görünmüyorken, fare üstündeyken ya da klavye odağı içindeyken bekler, "hareketi azalt" tercihinde hiç başlamaz ve duraklat düğmesiyle durdurulabilir. Listeye `index.html` içindeki `tour([...])` çağrısından ekran eklenir ya da çıkarılır; yeni ekran önce `tools/render.py` ile üretilmelidir. Fotoğraf içeren ekranlar tasarım kitaplığında daha önce görüntüye çevrilmiş hâlleriyle `tools/captures/` altından alınır (`python3 tools/render.py captures`).
+
+İlaç hatırlatıcısı, sponsor etiketi, hafta sayacı ("Hafta 1/16", "Hafta 1/48"), sesli asistan ve tele sağlık içeren ekranlar sitede kullanılmaz.
 
 ## Lisanslar ve markalar
 

@@ -7,8 +7,9 @@
 <div class="page-hero-grid">
 <div>
 <p class="eyebrow"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Hekimler için</p>
-<h1 id="baslik">Hastalarınızın kilo yönetimi sürecini kontroller arasında da görün</h1>
+<h1 id="baslik">Hastalarınız kilo yönetimi verilerini sizinle paylaşabilir</h1>
 <p class="lead">Albert Kilo Yönetimi Programı hastalarınız için ücretsizdir. Hastanız verilerini sizinle paylaştığında kilo ve ilerleme kayıtlarını görebilirsiniz.</p>
+{% call onay("Hukuk onayı · başlık önerisi", "p") %}Önerilen başlık: “Hastalarınızın kilo yönetimi sürecini kontroller arasında da görün”{% endcall %}
 <div class="page-hero-actions">
 <a class="btn btn-primary btn-lg" href="{{ share.whatsapp }}" target="_blank" rel="noopener" data-share data-share-url="{{ share.url }}" data-share-text="{{ share.text }}" data-share-title="{{ cfg.program.name }}" data-track="share_click" data-placement="hekim">{{ icon("share") }}Bağlantıyı hastanıza gönderin</a>
 <a class="link-arrow" href="#nasil-calisir">Nasıl çalışır?{{ icon("arrow") }}</a>

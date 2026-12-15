@@ -22,6 +22,8 @@
 {%- elif name == "sprout" %}<path d="M12 21v-8"/><path d="M12 13c0-4.2 3-7 8-7 0 4.2-3 7-8 7z"/><path d="M12 15.5c0-3.2-2.2-5.5-6.5-5.5 0 3.2 2.2 5.5 6.5 5.5z"/>
 {%- elif name == "lock" %}<rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/>
 {%- elif name == "info" %}<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><path d="M12 7.6h.01"/>
+{%- elif name == "pause" %}<path d="M9 5.5v13"/><path d="M15 5.5v13"/>
+{%- elif name == "play" %}<path d="M8 5.2l11 6.8-11 6.8z"/>
 {%- elif name == "arrow" %}<path d="M5 12h14"/><path d="M13 6l6 6-6 6"/>
 {%- elif name == "phone" %}<rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.2h2"/>
 {%- elif name == "mail" %}<rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/>
@@ -62,6 +64,27 @@
 <div class="phone{% if cls %} {{ cls }}{% endif %}">
 <img src="{{ root }}assets/img/{{ slug }}-300.webp" srcset="{{ root }}assets/img/{{ slug }}-300.webp 300w, {{ root }}assets/img/{{ slug }}-600.webp 600w" sizes="{{ sizes }}" width="300" height="652" alt="{{ alt }}"{% if eager %} fetchpriority="high"{% else %} loading="lazy"{% endif %} decoding="async">
 </div>
+{%- endmacro %}
+
+{#- Ekran turu: tek telefon çerçevesinde sırayla gösterilen gerçek uygulama ekranları.
+    JS yoksa yalnızca ilk ekran görünür; seçim düğmeleri JS ile açılır. -#}
+{% macro tour(items, sizes="(min-width: 900px) 300px, 240px") -%}
+<figure class="tour" data-tour>
+<div class="phone tour-phone">
+{% for s in items %}
+<img class="tour-shot{% if loop.first %} is-on{% endif %}" src="{{ root }}assets/img/{{ s.slug }}-300.webp" srcset="{{ root }}assets/img/{{ s.slug }}-300.webp 300w, {{ root }}assets/img/{{ s.slug }}-600.webp 600w" sizes="{{ sizes }}" width="300" height="652" alt="{{ s.alt }}" loading="lazy" decoding="async"{% if not loop.first %} aria-hidden="true"{% endif %}>
+{% endfor %}
+</div>
+<div class="tour-nav" data-tour-nav hidden>
+<div class="tour-tabs" role="group" aria-label="Gösterilen ekran">
+{% for s in items %}
+<button type="button" class="tour-tab" data-tour-tab aria-pressed="{{ 'true' if loop.first else 'false' }}"><span class="tour-bar" aria-hidden="true"><span></span></span>{{ s.label }}</button>
+{% endfor %}
+</div>
+<button type="button" class="tour-toggle" data-tour-toggle aria-label="Otomatik geçişi durdur"><span class="i-pause">{{ icon("pause") }}</span><span class="i-play">{{ icon("play") }}</span></button>
+</div>
+<figcaption class="visual-note">Uygulama ekranları · örnek veriler</figcaption>
+</figure>
 {%- endmacro %}
 
 {#- Hekim paneli görseli: mobilde dar, geniş ekranda tam kırpma. -#}

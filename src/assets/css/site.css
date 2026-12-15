@@ -206,18 +206,39 @@ html[data-os=ios] .badges-filter .badge-google,html[data-os=android] .badges-fil
 .f-ico{display:grid;place-items:center;width:44px;height:44px;flex:none;border-radius:14px;background:#fff;color:var(--primary);box-shadow:0 1px 2px rgba(0,39,85,.08),inset 0 0 0 1px var(--line)}
 .f-ico .ico{width:22px;height:22px}
 .feature-copy .m-only .btn{width:100%;margin-top:24px}
-.phones{position:relative;margin:0 auto;width:min(100%,380px);height:440px}
-.phones .phone{position:absolute;top:0}
-.phone-back{width:170px;left:0;top:44px!important;transform:rotate(-4deg);opacity:.97}
-.phone-front{width:190px;right:0}
-.phones .visual-note{position:absolute;bottom:0;left:0;right:0}
+/* Ekran turu: telefon çerçevesinde sırayla gerçek ekranlar */
+.tour{display:flex;flex-direction:column;align-items:center;margin:0 auto;width:min(100%,360px)}
+.tour-phone{width:240px}
+.tour-shot{transition:opacity .45s ease}
+.tour-shot:not(:first-child){position:absolute;top:9px;left:9px;width:calc(100% - 18px)}
+.tour-shot:not(.is-on){opacity:0}
+.tour-nav{display:flex;align-items:center;gap:8px;width:100%;margin-top:20px}
+.tour-nav[hidden]{display:none}
+.tour-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 6px;flex:1;min-width:0}
+.tour-tab{display:flex;flex-direction:column;align-items:center;gap:7px;min-height:44px;padding:8px 4px 6px;border:0;border-radius:10px;background:none;color:var(--text-2);font:600 .8125rem/1.2 var(--font);cursor:pointer}
+.tour-tab:hover{color:var(--navy);background:rgba(0,97,200,.06)}
+.tour-tab[aria-pressed="true"]{color:var(--navy)}
+.tour-bar{display:block;width:100%;max-width:72px;height:3px;border-radius:2px;background:rgba(0,39,85,.14);overflow:hidden}
+.tour-bar span{display:block;width:0;height:100%;border-radius:inherit;background:var(--primary)}
+.tour-tab[aria-pressed="true"] .tour-bar span{width:100%}
+.tour.is-playing .tour-tab[aria-pressed="true"] .tour-bar span{animation:tour-bar 4.5s linear forwards}
+.tour.is-held .tour-tab[aria-pressed="true"] .tour-bar span{animation:none}
+@keyframes tour-bar{from{width:0}to{width:100%}}
+.tour-toggle{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:#fff;color:var(--navy);box-shadow:0 1px 2px rgba(0,39,85,.08),inset 0 0 0 1px var(--line);cursor:pointer}
+.tour-toggle .ico{display:block;width:18px;height:18px}
+.tour-toggle .i-play,.tour.is-stopped .tour-toggle .i-pause{display:none}
+.tour.is-stopped .tour-toggle .i-play{display:block}
+.tour .visual-note{margin-top:8px}
+.features li .f-ico,.features li h3{transition:background-color .3s,color .3s,box-shadow .3s}
+.features li.is-active .f-ico{background:var(--primary);color:#fff;box-shadow:0 6px 16px -6px rgba(0,97,200,.6)}
+.features li.is-active h3{color:var(--primary)}
 @media (min-width:900px){
   .feature-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:64px}
   .feature-visual{order:-1}
-  .phones{width:500px;height:630px}
-  .phone-back{width:250px;left:10px;top:60px!important}
-  .phone-front{width:270px;right:10px}
+  .tour{width:min(100%,420px)}
+  .tour-phone{width:300px}
 }
+@media (prefers-reduced-motion:reduce){.tour-shot{transition:none}}
 
 /* 4 · Doktorunla */
 .section-navy{position:relative;background:radial-gradient(90% 80% at 100% 0%,#0A3C78 0%,rgba(10,60,120,0) 60%),var(--navy);color:#DCE7F5;overflow:hidden}
@@ -270,6 +291,8 @@ html[data-os=ios] .badges-filter .badge-google,html[data-os=android] .badges-fil
 .docs div{padding-top:14px;border-top:1px solid var(--line)}
 .docs dt{font-weight:700;color:var(--navy)}
 .docs dd{margin:2px 0 0;color:var(--text-2);font-size:.9688rem}
+.docs .docs-meta{margin-top:6px;font-size:.8438rem}
+.docs-note{margin:14px 0 0;padding-top:14px;border-top:1px solid var(--line);color:var(--text-2);font-size:.8438rem}
 
 /* 7 · SSS */
 .faq{display:grid;gap:12px}
@@ -356,6 +379,7 @@ html[data-os=desktop] .sticky-cta{display:none}
 .dashes li{position:relative;padding-left:22px}
 .dashes li::before{content:"";position:absolute;left:2px;top:.8em;width:10px;height:2px;border-radius:2px;background:var(--primary)}
 .article .onay{margin-top:14px;padding:4px 6px}
+.page-hero .onay{margin-top:16px;padding:6px 8px}
 .cta-box{margin-top:56px;padding:28px;border-radius:24px;background:linear-gradient(135deg,#EAF4FF,#F1FBFB);border:1px solid #D8E8F6}
 .cta-box-title{font:800 1.5rem/1.2 var(--font-display);color:var(--navy)}
 .cta-box p+p{margin-top:8px;color:var(--text-2)}

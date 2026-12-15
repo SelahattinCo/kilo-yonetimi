@@ -4,6 +4,7 @@
     python3 build.py                  # site.toml'daki moda göre _site/ üretir
     python3 build.py --mode production
     python3 build.py --site-url https://albert.health/tr/kilo-yonetimi
+    python3 build.py --review         # ekip inceleme kopyası: _review/ (claude.ai'de yorumlanır)
 
 Gerekenler: Python 3.11+, jinja2, segno (requirements.txt).
 Denetim (lint) başarısız olursa betik hata koduyla çıkar ve yayın yapılmaz.
@@ -64,6 +65,20 @@ PAGES = [
          description="Aradığın sayfa bulunamadı. Albert Kilo Yönetimi Programı ana sayfasından devam edebilirsin."),
 ]
 
+# Ekip inceleme kopyası (--review): üst şeritteki sayfa adları ve kısa açıklamaları.
+REVIEW_PAGES = {
+    "index.html": ("Ana sayfa", "Reklamların ve paylaşım bağlantılarının açtığı ana tanıtım sayfası."),
+    "doktorlar-icin/index.html": ("Doktorlar için", "Hekimlere yönelik tanıtım sayfası; QR kartı ve afiş materyali burada."),
+    "program-hakkinda/index.html": ("Program hakkında", "Programı kimin geliştirdiğini, ne yapıp ne yapmadığını anlatan bilgi sayfası."),
+    "basla/index.html": ("İndirme sayfası", "QR kodların ve paylaşım bağlantılarının açtığı sayfa. Telefonda ziyaretçiyi doğrudan uygulamaya ya da mağazaya geçirir; incelemede bu geçiş kapalı."),
+    "404.html": ("404 sayfası", "Var olmayan bir adres açıldığında görünen sayfa."),
+}
+REVIEW_VARIANT_NOTE = "Reklam testleri için başlık çeşidi; ana sayfadan farkı yalnızca üstteki başlık: “{h1}”."
+REVIEW_SEARCH = ("Albert Kilo Yönetimi Programı tanıtım sitesinin ekip inceleme kopyası: ana sayfa, doktorlar için, "
+                 "program hakkında ve indirme sayfaları gezilebilir. Ekip üyeleri bir metni seçerek ya da sayfada bir "
+                 "yere tıklayarak yorum bırakır; onay bekleyen metinler sarı çerçeveyle görünür. Açık zeminli, lacivert "
+                 "ve mavi tonlarında bir mobil uygulama tanıtım sitesi (landing page taslağı).")
+
 # Dil rehberi ve uyum kuralları: yayımlanan hiçbir sayfada geçmemeli.
 BANNED = [
     (r"mounjaro|ozempic|wegovy|saxenda|zepbound|rybelsus|victoza|trulicity", "ilaç adı"),
@@ -113,6 +128,21 @@ def safe_json(obj) -> Markup:
     return Markup(text.replace("</", "<\\/"))
 
 
+def explicit_index(text: str) -> str:
+    """Klasöre giden iç bağlantıları index.html'e çevirir (claude.ai dosyaları klasör adıyla açmaz)."""
+    def fix(m: re.Match) -> str:
+        url = m.group(1)
+        if not url or re.match(r"^(?:[a-z][a-z0-9+.-]*:|//|#|\?)", url, re.I):
+            return m.group(0)
+        path, sep, frag = url.partition("#")
+        if path.endswith("/"):
+            path += "index.html"
+        elif path in (".", ".."):
+            path += "/index.html"
+        return f'href="{path}{sep}{frag}"'
+    return re.sub(r'\bhref="([^"]*)"', fix, text)
+
+
 def tidy_html(text: str) -> str:
     lines = [line.rstrip() for line in text.splitlines()]
     return "\n".join(line for line in lines if line.strip()) + "\n"
@@ -122,6 +152,7 @@ def tidy_html(text: str) -> str:
 
 def build(cfg: dict) -> list[Path]:
     production = cfg["mode"] == "production"
+    review = bool(cfg.get("review"))
     site = cfg["site_url"]
     base_path = urllib.parse.urlparse(site).path.rstrip("/") + "/"
     links = cfg["links"]
@@ -151,6 +182,8 @@ def build(cfg: dict) -> list[Path]:
         "campaign": CAMPAIGN,
         "analytics": {"enabled": bool(analytics.get("enabled")), "script_src": analytics.get("script_src", "")},
     }
+    if review:
+        client_config["review"] = True
 
     def abs_url(path: str = "") -> str:
         return f"{site}/{path}"
@@ -200,6 +233,15 @@ def build(cfg: dict) -> list[Path]:
                           sitemap=False, canonical_to="index.html", variant=var["key"],
                           hero={"eyebrow": var["eyebrow"], "h1": var["h1"]}))
 
+    review_pages = []
+    for p in [p for p in pages if p["out"] != "404.html"] + [p for p in pages if p["out"] == "404.html"]:
+        if p.get("variant"):
+            label = f"Başlık testi {p['variant'].upper()}"
+            note = REVIEW_VARIANT_NOTE.format(h1=p["hero"]["h1"])
+        else:
+            label, note = REVIEW_PAGES[p["out"]]
+        review_pages.append({"out": p["out"], "label": label, "note": note})
+
     org = {
         "@type": "Organization", "@id": abs_url("#albert"),
         "name": "Albert Health", "alternateName": "Albert", "legalName": cfg["company"]["legal_name"],
@@ -222,7 +264,7 @@ def build(cfg: dict) -> list[Path]:
     written: list[Path] = []
     for page in pages:
         depth = page["out"].count("/")
-        root = base_path if page.get("absolute_root") else ("../" * depth or "./")
+        root = base_path if page.get("absolute_root") and not review else ("../" * depth or "./")
         page.setdefault("noindex", False)
         page.setdefault("smart_banner", False)
         page.setdefault("og_title", page["title"].split(" | ")[0])
@@ -232,7 +274,7 @@ def build(cfg: dict) -> list[Path]:
         page["canonical"] = abs_url(canonical_path.removesuffix("index.html"))
 
         css = minify_css(css_src.replace("__ROOT__", root))
-        csp = "; ".join([
+        csp = "" if review else "; ".join([
             "default-src 'self'",
             "script-src " + " ".join(script_src),
             f"style-src 'self' 'sha256-{sha256_b64(css)}'",
@@ -277,8 +319,12 @@ def build(cfg: dict) -> list[Path]:
             hero=page.get("hero", LANDING_HERO), sss=sss,
             share=share_for(page.get("share_k", "paylasim")),
             last_updated=updated.strftime("%d.%m.%Y"), last_updated_iso=updated.isoformat(),
+            review=review, review_pages=review_pages, review_search=REVIEW_SEARCH,
+            review_page=next(p for p in review_pages if p["out"] == page["out"]),
         )
         text = tidy_html(env.get_template(page["template"]).render(**ctx))
+        if review:
+            text = explicit_index(text)
         dest = OUT / page["out"]
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(text, encoding="utf-8")
@@ -289,6 +335,10 @@ def build(cfg: dict) -> list[Path]:
         shutil.copytree(SRC / "assets" / sub, OUT / "assets" / sub, dirs_exist_ok=True)
     (OUT / "assets" / "js").mkdir(parents=True, exist_ok=True)
     (OUT / "assets" / "js" / "site.js").write_text(site_js, encoding="utf-8")
+    if review:
+        (OUT / "assets" / "css").mkdir(parents=True, exist_ok=True)
+        shutil.copy2(SRC / "assets" / "js" / "review.js", OUT / "assets" / "js" / "review.js")
+        shutil.copy2(SRC / "assets" / "css" / "review.css", OUT / "assets" / "css" / "review.css")
 
     # QR kodları: sayfalarda geçen her qr-<kaynak>.svg için /basla/?k=<kaynak>
     keys = set()
@@ -299,6 +349,9 @@ def build(cfg: dict) -> list[Path]:
         qr.save(OUT / "assets" / "img" / f"qr-{k}.svg", kind="svg", scale=1, border=2,
                 dark="#002755", light="#ffffff", xmldecl=False, omitsize=True,
                 title="Albert Health uygulamasını indirme sayfası", nl=False)
+
+    if review:  # inceleme kopyası arama motorlarına açılmaz
+        return written
 
     # Arama motorları
     sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',
@@ -381,6 +434,12 @@ def lint(cfg: dict, files: list[Path]) -> list[str]:
     production = cfg["mode"] == "production"
     problems: list[str] = []
     banned = BANNED + private_terms()
+    for c in cfg.get("certificates", []):
+        for key, what in (("valid_until", "gözetim tarihi"), ("cycle_end", "bitiş tarihi")):
+            d, m, y = c[key].split(".")
+            if dt.date(int(y), int(m), int(d)) < dt.date.today():
+                problems.append(f"site.toml: {c['standard']} sertifikasının {what} ({c[key]}) geçti; "
+                                "yenilenen belgedeki tarihi yaz ya da sertifikayı listeden çıkar")
     for f in files:
         rel = f.relative_to(OUT).as_posix()
         s = Scan()
@@ -434,13 +493,21 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--mode", choices=["preview", "production"])
     ap.add_argument("--site-url")
+    ap.add_argument("--review", action="store_true",
+                    help="ekip inceleme kopyasını _review/ klasörüne üretir (claude.ai'de yorumlanacak sürüm)")
     args = ap.parse_args()
     cfg = load_config(args)
+    global OUT
+    if args.review:
+        OUT = ROOT / "_review"
+        cfg["mode"] = "preview"
+        cfg["review"] = True
     if OUT.exists():
         shutil.rmtree(OUT)
     files = build(cfg)
     problems = lint(cfg, files)
-    print(f"Mod: {cfg['mode']} · Adres: {cfg['site_url']} · {len(files)} sayfa")
+    print(f"Mod: {'ekip inceleme kopyası' if args.review else cfg['mode']} · Adres: {cfg['site_url']} · "
+          f"{len(files)} sayfa → {OUT.name}/")
     report(files)
     if problems:
         print("\nDenetim hataları:")

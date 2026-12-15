@@ -11,11 +11,6 @@ a = "Evet. Uygulamayı indirmek ve Kilo Yönetimi Programı'na katılmak ücrets
 open = true
 
 [[sss]]
-q = "Neden ücretsiz?"
-a = "Program Albert tarafından geliştirildi ve iş ortaklarının desteğiyle ücretsiz sunuluyor. Kişisel verilerin bu iş ortaklarıyla paylaşılmaz."
-onay = "Hukuk onayı · sponsor beyanı kararına bağlı"
-
-[[sss]]
 q = "Tedavi görmüyorum, programı kullanabilir miyim?"
 a = "Evet. Program kilo yönetimi sürecindeki herkese açıktır. Tedavi görmen, tanı almış olman ya da doktor yönlendirmesi gerekmez."
 
@@ -33,7 +28,7 @@ a = "Hayır. Albert sana hazır bir diyet listesi vermez. Kilonu ve alışkanlı
 
 [[sss]]
 q = "Verilerimi kim görebilir?"
-a = "Verilerini sen görürsün. Doktorunla paylaşmayı seçersen, paylaştığın doktor da görebilir. Sağlık verilerin reklam amacıyla kullanılmaz."
+a = "Verilerini sen görürsün. Doktorunla paylaşmayı seçersen, paylaştığın doktor da görebilir."
 onay = "Hukuk onayı · gizlilik politikasıyla birebir uyum"
 
 [[sss]]
@@ -52,8 +47,3 @@ onay = "Eksik bilgi · davet akışının adımları"
 [[sss]]
 q = "Hangi telefonlarda kullanabilirim?"
 a = "iPhone'da App Store'dan, Android telefonlarda Google Play'den indirebilirsin."
-
-[[sss]]
-q = "e-Nabız'dan farkı ne?"
-a = "e-Nabız, sağlık kuruluşlarındaki kayıtlarını görmeni sağlar. Albert ise günlük takip, hatırlatma ve doktorunla paylaşım için kullandığın bir uygulamadır; e-Nabız'ın yerine geçmez."
-onay = "Hukuk onayı"

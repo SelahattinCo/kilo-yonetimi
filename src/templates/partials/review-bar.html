@@ -1,0 +1,35 @@
+<div class="rv-bar">
+<div class="wrap" data-uncommentable>
+<div class="rv-row">
+<p class="rv-badge">Ekip incelemesi</p>
+<nav class="rv-pages" aria-label="İncelenecek sayfalar">
+{% for p in review_pages %}
+<a href="{{ root }}{{ p.out }}"{% if p.out == page.out %} aria-current="page"{% endif %}>{{ p.label }}</a>
+{% endfor %}
+</nav>
+</div>
+<div class="rv-row rv-sub">
+<p class="rv-note"><strong>{{ review_page.label }}:</strong> {{ review_page.note }}</p>
+<div class="rv-tools">
+<p class="rv-status" data-rv-status data-state="wait">Yorum özelliği bağlanıyor…</p>
+<button type="button" class="rv-switch" role="switch" aria-checked="true" data-rv-onay hidden><span class="rv-knob" aria-hidden="true"></span>Onay bekleyenler<span class="rv-count" data-rv-count></span></button>
+</div>
+</div>
+<p class="rv-help"><strong>Nasıl yorum bırakılır?</strong> Sağ alttaki <b>Yorum bırak</b> düğmesine bas ve sayfada yorumlamak istediğin yere tıkla ya da bir metni seçip üstünde çıkan <b>Yorum yap</b> düğmesine bas.<span class="rv-wide"> Yorum kutusu açılınca claude.ai yorum moduna geçer; sayfada gezinmeye dönmek için sağ üstteki mavi yorum simgesine bas. Yorumları ekipteki herkes görür ve yanıtlayabilir. Telefon görünümü için pencereyi daralt.</span></p>
+</div>
+<div class="wrap">
+<details class="rv-meta">
+<summary data-uncommentable>Arama ve paylaşım metinleri</summary>
+<dl class="rv-meta-list">
+<div data-comment-target><dt>Sayfa başlığı (arama sonucu ve tarayıcı sekmesi)</dt><dd>{{ page.title }}</dd></div>
+<div data-comment-target><dt>Arama açıklaması</dt><dd>{{ page.description }}</dd></div>
+<div data-comment-target><dt>Paylaşım başlığı</dt><dd>{{ page.og_title }}</dd></div>
+<div data-comment-target><dt>Paylaşım açıklaması</dt><dd>{{ page.og_description }}</dd></div>
+{% if page.get("share_k") %}
+<div data-comment-target><dt>Paylaş düğmesinin metni</dt><dd>{{ share.text }} {{ share.url }}</dd></div>
+{% endif %}
+<div data-comment-target><dt>Paylaşım görseli</dt><dd><img src="{{ root }}assets/img/og.jpg" width="320" height="168" alt="Bağlantı paylaşıldığında görünen görsel" loading="lazy"></dd></div>
+</dl>
+</details>
+</div>
+</div>

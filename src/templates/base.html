@@ -1,11 +1,12 @@
 <!doctype html>
-<html lang="tr" dir="ltr">
+<html lang="tr" dir="ltr"{% if review %} class="inceleme"{% endif %}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="{{ csp }}">
-<title>{{ page.title }}</title>
-<meta name="description" content="{{ page.description }}">
+{% if csp %}<meta http-equiv="Content-Security-Policy" content="{{ csp }}">
+{% endif %}<title>{{ page.title }}</title>
+{% if review %}<meta name="claude:search" content="{{ review_search }}">
+{% endif %}<meta name="description" content="{{ page.description }}">
 <meta name="robots" content="{{ 'noindex, follow' if page.noindex else 'index, follow, max-image-preview:large' }}">
 <link rel="canonical" href="{{ page.canonical }}">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -31,14 +32,17 @@
 <link rel="preload" href="{{ root }}assets/fonts/noto-sans.woff2" as="font" type="font/woff2" crossorigin>
 <script>{{ head_js }}</script>
 <style>{{ css }}</style>
-<script src="{{ root }}assets/js/site.js?v={{ asset_version }}" defer></script>
-<script type="application/json" id="site-config">{{ client_config }}</script>
+{% if review %}<link rel="stylesheet" href="{{ root }}assets/css/review.css">
+<script src="{{ root }}assets/js/site.js" defer></script>
+<script src="{{ root }}assets/js/review.js" defer></script>
+{% else %}<script src="{{ root }}assets/js/site.js?v={{ asset_version }}" defer></script>
+{% endif %}<script type="application/json" id="site-config">{{ client_config }}</script>
 {% if jsonld %}<script type="application/ld+json">{{ jsonld }}</script>
 {% endif %}
 </head>
 <body data-page="{{ page.slug }}">
 <a class="skip" href="#icerik">İçeriğe geç</a>
-{% if preview %}{% include "partials/preview-bar.html" %}{% endif %}
+{% if review %}{% include "partials/review-bar.html" %}{% elif preview %}{% include "partials/preview-bar.html" %}{% endif %}
 {% block header %}{% include "partials/header.html" %}{% endblock %}
 <main id="icerik">
 {% block main %}{% endblock %}

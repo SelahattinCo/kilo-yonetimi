@@ -84,7 +84,7 @@
   /* --- Paylaşım --- */
   d.querySelectorAll("[data-share]").forEach(function (a) {
     a.addEventListener("click", function (e) {
-      if (!navigator.share) return; // WhatsApp bağlantısı açılır
+      if (!navigator.share || cfg.review) return; // WhatsApp bağlantısı açılır
       e.preventDefault();
       navigator.share({
         title: a.getAttribute("data-share-title"),
@@ -119,7 +119,8 @@
   /* --- İnceleme modu: onay bekleyen metinleri göster, iç bağlantılarda modu koru --- */
   if (h.classList.contains("inceleme")) {
     d.querySelectorAll(".onay[hidden]").forEach(function (el) { el.hidden = false; });
-    d.querySelectorAll("a[href]").forEach(function (a) {
+    // Ekip inceleme kopyasında (claude.ai) mod sayfaya gömülüdür; bağlantılara eklenmez.
+    if (!cfg.review) d.querySelectorAll("a[href]").forEach(function (a) {
       var u = new URL(a.getAttribute("href"), location.href);
       if (u.origin !== location.origin || a.closest(".preview-bar")) return;
       if (u.pathname === location.pathname && u.hash && !a.getAttribute("href").replace(/^#.*/, "")) return;
@@ -133,8 +134,65 @@
     a.href = u.pathname + u.search + u.hash;
   });
 
+  /* --- Ekran turu: ekranlar sırayla değişir; görünür değilken, fare üstündeyken ya da
+         odak içindeyken bekler; hareketi azalt tercihinde kendiliğinden başlamaz --- */
+  d.querySelectorAll("[data-tour]").forEach(function (tour) {
+    var shots = tour.querySelectorAll(".tour-shot"), tabs = tour.querySelectorAll("[data-tour-tab]");
+    var toggle = tour.querySelector("[data-tour-toggle]"), nav = tour.querySelector("[data-tour-nav]");
+    if (!nav || !toggle || shots.length < 2 || shots.length !== tabs.length) return;
+    var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var i = 0, stopped = !!reduce, visible = !("IntersectionObserver" in window), held = 0;
+    var items = Array.prototype.map.call(d.querySelectorAll("[data-tour-to]"), function (li) {
+      return { el: li, idx: li.getAttribute("data-tour-to").split(" ").map(Number) };
+    });
+    function render() {
+      items.forEach(function (it) { it.el.classList.toggle("is-active", it.idx.indexOf(i) >= 0); });
+      shots.forEach(function (s, k) {
+        s.classList.toggle("is-on", k === i);
+        if (k === i) s.removeAttribute("aria-hidden"); else s.setAttribute("aria-hidden", "true");
+      });
+      tabs.forEach(function (t, k) { t.setAttribute("aria-pressed", k === i ? "true" : "false"); });
+    }
+    function state() {
+      var playing = !stopped && visible;
+      tour.classList.toggle("is-playing", playing);
+      tour.classList.toggle("is-held", playing && held > 0);
+      tour.classList.toggle("is-stopped", stopped);
+      toggle.setAttribute("aria-label", stopped ? "Ekranları sırayla göster" : "Otomatik geçişi durdur");
+    }
+    function go(k) {
+      i = (k + shots.length) % shots.length;
+      render();
+      tour.classList.remove("is-playing");
+      void tour.offsetWidth; // ilerleme çubuğunu baştan başlat
+      state();
+    }
+    function hold(n) { held = Math.max(0, held + n); state(); }
+    tabs.forEach(function (t, k) { t.addEventListener("click", function () { go(k); }); });
+    toggle.addEventListener("click", function () { stopped = !stopped; state(); });
+    tour.addEventListener("animationend", function (e) { if (e.animationName === "tour-bar") go(i + 1); });
+    tour.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") hold(1); });
+    tour.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") hold(-1); });
+    tour.addEventListener("focusin", function () { hold(1); });
+    tour.addEventListener("focusout", function () { hold(-1); });
+    if (!visible) new IntersectionObserver(function (es) {
+      visible = es[es.length - 1].isIntersecting; state();
+    }, { threshold: 0.45 }).observe(tour);
+    /* Özellik listesinde fareyle bir maddenin üstüne gelince ilgili ekran gösterilir */
+    items.forEach(function (it) {
+      it.el.addEventListener("pointerenter", function (e) {
+        if (e.pointerType !== "mouse") return;
+        if (it.idx.indexOf(i) < 0) go(it.idx[0]);
+        hold(1);
+      });
+      it.el.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") hold(-1); });
+    });
+    nav.hidden = false;
+    render(); state();
+  });
+
   /* --- /basla/: mobilde akıllı bağlantıya geç; uygulama içi tarayıcıda butonlar kalır --- */
-  if (page === "basla" && mobile && !inapp && !q.has("kal")) {
+  if (page === "basla" && mobile && !inapp && !q.has("kal") && !cfg.review) {
     track("basla_redirect", { placement: "basla" });
     location.replace(smartLink("basla-otomatik"));
   }
