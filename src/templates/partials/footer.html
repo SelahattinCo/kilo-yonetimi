@@ -2,7 +2,7 @@
 <div class="wrap">
 <div class="footer-top">
 <a class="footer-logo" href="{{ root }}"><img src="{{ root }}assets/img/albert-health-white.svg" width="148" height="26" alt="Albert Health" loading="lazy" decoding="async"></a>
-<p class="disclaimer">Albert tıbbi tavsiye, tanı ya da tedavi sunmaz ve doktorunun yerine geçmez. Sağlığınla ilgili kararları doktorunla birlikte ver.</p>
+<p class="disclaimer">{% if page.slug == "doktorlar-icin" %}Albert tıbbi tavsiye, tanı ya da tedavi sunmaz.{% else %}Albert tıbbi tavsiye, tanı ya da tedavi sunmaz ve doktorunun yerine geçmez. Sağlığınla ilgili kararları doktorunla birlikte ver.{% endif %}</p>
 </div>
 <nav class="footer-nav" aria-label="Alt menü">
 <ul role="list">

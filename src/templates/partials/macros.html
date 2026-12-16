@@ -48,7 +48,7 @@
 {%- endmacro %}
 
 {#- Masaüstü için QR kartı: telefonla okutulunca /basla/?k=<kaynak> açılır. -#}
-{% macro qr_card(k, placement, title="Bilgisayardaysan telefonunla okut", text="Telefonunun kamerasıyla okut, uygulamayı ücretsiz indir.", show_badges=True) -%}
+{% macro qr_card(k, placement, title="Bilgisayardan mı bakıyorsun?", text="Kodu telefonunun kamerasıyla okut, indirme sayfası açılsın.", show_badges=True) -%}
 <div class="qr-card d-only">
 <img class="qr-img" src="{{ root }}assets/img/qr-{{ k }}.svg" width="120" height="120" alt="Albert Health uygulamasının indirme sayfasına giden QR kod" loading="lazy" decoding="async">
 <div class="qr-copy">

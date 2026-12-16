@@ -37,7 +37,7 @@ CAMPAIGN = "kilo-yonetimi"
 
 LANDING_HERO = {
     "eyebrow": "Albert Kilo Yönetimi Programı · Ücretsiz",
-    "h1": "Kilo yönetimi sürecini tek uygulamada takip et",
+    "h1": "Kilo yönetiminde kendi hızında ilerle",
 }
 SHARE_TEXT = ("Albert Kilo Yönetimi Programı: kilo takibi, tedavi hatırlatmaları ve "
               "doktorla paylaşım tek uygulamada, ücretsiz.")
