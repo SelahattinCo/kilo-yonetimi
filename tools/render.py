@@ -9,6 +9,7 @@ Gerekenler: Google Chrome, cwebp, ffmpeg.
     python3 tools/render.py            # hepsi
     python3 tools/render.py screens    # yalnızca uygulama ekranları
     python3 tools/render.py screens:ekran-hareket   # tek ekran
+    python3 tools/render.py screens:hekim-paneli    # yalnızca hekim paneli
     python3 tools/render.py captures   # görüntü olarak alınmış ekranlar (tools/captures/)
     python3 tools/render.py og icons   # paylaşım görseli ve simgeler
 """
@@ -44,6 +45,9 @@ PHONE_SCREENS = [
     ("Ekran-Hatirlatici.dc.html", "ekran-hatirlatici", "#000000"),
     ("Ekran-Ogun-Kaydi.dc.html", "ekran-ogun", "#FFFFFF"),
     ("Ekran-Hareket.dc.html", "ekran-hareket", "#000000"),
+    # Ekran tuvalindeki kaynaklardan; örnek veriler sitedeki örnek kullanıcıya göre
+    ("Ekran-Kilo-Giris.dc.html", "ekran-kilo-giris", "#000000"),
+    ("Ekran-Kosu-Kaydi.dc.html", "ekran-kosu", "#000000"),
 ]
 
 # Ekran tuvalinden daha önce görüntüye çevrilmiş çizimler (880×1912, durum çubuğu
@@ -54,9 +58,7 @@ CAPTURES = [
     ("Yolculugum-A3-TebriklerIrade.webp", "ekran-gorev", "#FFFFFF"),
     # Tanıtım videosunda kullanılan ekranlar (video oturumunun ekranlar/ klasörü)
     ("Sagligim-Olcum-02-Liste.webp", "ekran-olcumler", "#000000"),
-    ("Sagligim-Olcum-07-KiloGiris.webp", "ekran-kilo-giris", "#000000"),
     ("Bugun-Aktivite-01-Sec.webp", "ekran-aktivite-sec", "#000000"),
-    ("Bugun-Aktivite-02-KosuKaydi.webp", "ekran-kosu", "#000000"),
 ]
 CAPTURE_DIR = ROOT / "tools" / "captures"
 PHONE_WIDTHS = (300, 600)  # 1x ve 2x; telefon çerçevesindeki görüntü 300 px
@@ -115,7 +117,7 @@ def screens(only: set[str] | None = None) -> None:
             for wdt in PHONE_WIDTHS:
                 to_webp(png, OUT / f"{slug}-{wdt}.webp", wdt)
             print("ekran:", slug)
-        if only:
+        if only and "hekim-paneli" not in only:
             return
         # Hekim paneli: yalnızca ana içerik alanı (sol menü kırpılır).
         html = prepare(SCREENS / "Ekran-Doktor-Paneli.dc.html", work, None)
