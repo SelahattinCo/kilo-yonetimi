@@ -36,7 +36,7 @@ OUT = ROOT / "_site"
 CAMPAIGN = "kilo-yonetimi"
 
 LANDING_HERO = {
-    "eyebrow": "Albert Kilo Yönetimi Programı · Ücretsiz",
+    "eyebrow": "Ücretsiz Albert Kilo Yönetimi Programı",
     "h1": "Kilo yönetiminde kendi hızında ilerle",
 }
 SHARE_TEXT = ("Albert Kilo Yönetimi Programı: kilo takibi, tedavi hatırlatmaları ve "

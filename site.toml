@@ -112,7 +112,7 @@ connect_src = ""     # ör. https://analytics.example.com
 # noindex ve kanonik adresi ana sayfa olarak üretilir.
 [[variants]]
 key = "m3"
-eyebrow = "Albert Kilo Yönetimi Programı · Ücretsiz"
+eyebrow = "Ücretsiz Albert Kilo Yönetimi Programı"
 h1 = "Kilo yönetimi yolculuğunda yanında"
 
 [[variants]]
@@ -124,5 +124,5 @@ h1 = "Ücretsiz Kilo Yönetimi Programı"
 [[variants]]
 key = "m2"
 enabled = false
-eyebrow = "Albert Kilo Yönetimi Programı · Ücretsiz"
+eyebrow = "Ücretsiz Albert Kilo Yönetimi Programı"
 h1 = "Doktorun ilerlemeni kontroller arasında da görebilsin"

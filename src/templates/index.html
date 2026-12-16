@@ -13,9 +13,8 @@
 {{ cta("hero") }}
 </div>
 <ul class="ticks" role="list">
-<li>{{ icon("check") }}Davet kodu gerekmez</li>
-<li>{{ icon("check") }}Doktorun olmasa da kullanabilirsin</li>
-<li>{{ icon("check") }}iPhone ve Android</li>
+<li>{{ icon("check") }}Sana özel bir yolculuk</li>
+<li>{{ icon("check") }}iPhone ve Android'de</li>
 </ul>
 {{ qr_card("web-ilk-ekran", "hero-desktop") }}
 <p class="trust-line">{{ icon("lock") }}<span>Albert'in bilgi güvenliği ve kişisel veri yönetimi sistemleri <a href="#belgeler">ISO/IEC 27001 ve ISO/IEC 27701 sertifikalıdır</a>.</span></p>
@@ -25,7 +24,6 @@
 {{ phone("ekran-kilo", "Albert uygulamasında Sağlık Ölçümlerim ekranı: son 6 ayda haftalık tartılarla 96,6 kg'dan 89,9 kg'a yavaşça inen kilo grafiği ve son üç tartı kaydı", "phone-hero", eager=True, sizes="(min-width: 900px) 300px, 250px") }}
 <p class="chip chip-a">{{ icon("bell") }}<span><strong>Hatırlatma</strong>Kilonu kaydetme zamanı</span></p>
 <p class="chip chip-b">{{ icon("share-doc") }}<span><strong>Doktorunla paylaşım</strong>Paylaşmak senin kararın</span></p>
-<p class="visual-note">Uygulama ekranı · örnek veriler</p>
 </div>
 </div>
 </section>
@@ -94,8 +92,8 @@
    "title": "Yaptığın her hareketi kaydet",
    "text": "Yürüyüş, koşu ya da bisiklet; aktiviteni seç, süresini gir. Adımlarını da telefonunun sağlık uygulamasından al.",
    "steps": [{"s": "ekran-aktivite-sec", "tap": [30, 27.4]}, {"s": "ekran-kosu", "tap": [29, 36.9]}, {"s": "ekran-hareket"}]},
-  {"id": "haftalik", "tab": "Haftalık", "icon": "flag", "bars": "13 21 46",
-   "title": "Her hafta küçük adımlar",
+  {"id": "haftalik", "tab": "Yolculuk", "icon": "flag", "bars": "13 21 46",
+   "title": "Yolculuğun hafta hafta ilerler",
    "text": "Kısa okumalara göz at, haftanın görevlerini tamamla; içerikler obezite, beslenme, hareket ve tedavi sürecini anlatır.",
    "steps": [{"s": "ekran-icerik"}, {"s": "ekran-gorev"}]},
 ] %}
@@ -123,7 +121,6 @@
 {% endfor %}
 <span class="screen-fx" aria-hidden="true"><span class="flash"></span><span class="tap"></span></span>
 </div>
-<figcaption class="visual-note">Uygulama ekranları · örnek veriler</figcaption>
 </figure>
 <div class="player-nav" data-player-nav hidden>
 <div class="player-tabs" role="group" aria-label="Gösterilen özellik">
@@ -166,35 +163,24 @@
 <ol class="steps" role="list">
 <li class="step" data-reveal="0"><span class="step-n" aria-hidden="true">1</span><h3>İndir</h3><p>Butona dokun, uygulamayı indir.</p></li>
 <li class="step" data-reveal="1"><span class="step-n" aria-hidden="true">2</span><h3>Hesabını oluştur</h3><p>Telefon numaranı yaz, sana gelen doğrulama koduyla giriş yap.</p></li>
-<li class="step" data-reveal="2"><span class="step-n" aria-hidden="true">3</span><h3>Programa katıl</h3><p>Program seni karşılar. Birkaç soruyu yanıtladıktan sonra yolculuğun hazır olur.</p></li>
+<li class="step" data-reveal="2"><span class="step-n" aria-hidden="true">3</span><h3>Programa katıl</h3><p>Program seni karşılar. Birkaç soruyu yanıtladıktan sonra yolculuğun sana göre hazırlanır.</p></li>
 </ol>
 <div class="center-row m-only">{{ cta("steps", "Uygulamayı indir") }}</div>
 </div>
 </section>
 
-{# 6 · Veriler: gizlilik kaygısı benimsemeyi etkileyen başlıca engellerden #}
+{# 6 · Belgeler: sertifikalar, Bakanlık kaydı ve yasal metinler #}
 <section class="section section-tint" id="veriler" aria-labelledby="veriler-baslik">
-<div class="wrap data-grid">
-<div class="data-head" data-reveal>
-<p class="kicker">Verilerin</p>
-<h2 id="veriler-baslik">Verilerini kimin göreceğine sen karar verirsin</h2>
-</div>
-<div class="data-body">
-<ul class="checks data-panel" role="list" data-reveal="1">
-<li>{{ icon("check") }}<span>Doktorunla paylaşımı sen başlatırsın.</span></li>
-<li>{{ icon("check") }}<span>Bu siteyi gezmek için kişisel bilgi vermen gerekmez.</span></li>
-</ul>
-<p class="inline-links"><a href="{{ cfg.links.privacy }}">Gizlilik politikası</a><a href="{{ cfg.links.kvkk }}">KVKK aydınlatma metni</a><a href="{{ root }}program-hakkinda/#veriler">Verilerin nasıl kullanılıyor?</a></p>
-<div class="seals" id="belgeler">
-<h3 class="seals-title">Belgeler</h3>
+<div class="wrap">
+<div class="seals seals-solo" id="belgeler">
+<h2 class="seals-title" id="veriler-baslik">Belgeler</h2>
 <ul class="seal-list" role="list">
 {% for c in cfg.certificates %}
 <li class="seal seal-{{ loop.index }}" data-reveal="{{ loop.index0 }}"><span class="seal-ico">{{ icon(c.icon) }}</span><span class="seal-name">{{ c.standard.split(":")[0] }}</span><span class="seal-sub">{{ c.label }}</span></li>
 {% endfor %}
 <li class="seal seal-gov" data-reveal="{{ cfg.certificates|length }}"><a href="{{ cfg.bakanlik_kaydi.url }}"><span class="seal-ico">{{ icon("landmark") }}</span><span class="seal-name">{{ cfg.bakanlik_kaydi.name }}</span><span class="seal-sub">{{ cfg.bakanlik_kaydi.label }}{{ icon("external", "ico ext") }}</span><span class="sr-only"> (Bakanlığın sitesindeki aktif DAS listesi)</span></a></li>
 </ul>
-</div>
-</div>
+<p class="inline-links"><a href="{{ cfg.links.privacy }}">Gizlilik politikası</a><a href="{{ cfg.links.kvkk }}">KVKK aydınlatma metni</a><a href="{{ root }}program-hakkinda/#veriler">Verilerin nasıl kullanılıyor?</a></p>
 </div>
 </div>
 </section>
@@ -232,7 +218,7 @@
 
 {% block after %}
 <div class="sticky-cta" data-sticky inert>
-<p class="sticky-label"><img src="{{ root }}assets/img/favicon.svg" width="28" height="28" alt=""><span><strong>Albert</strong> · Ücretsiz</span></p>
+<p class="sticky-label"><img src="{{ root }}assets/img/favicon.svg" width="28" height="28" alt=""><span><strong>Albert</strong>Ücretsiz</span></p>
 {{ cta("sticky", "Uygulamayı indir", "btn btn-primary") }}
 </div>
 {% endblock %}
