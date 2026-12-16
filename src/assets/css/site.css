@@ -340,10 +340,8 @@ html[data-os=desktop] .sticky-cta{display:none}
 .footer-nav ul{display:flex;flex-wrap:wrap;gap:4px 22px;padding:24px 0}
 .footer-nav a,.footer-nav .linklike{display:inline-flex;align-items:center;gap:6px;min-height:40px;text-decoration:none;font-weight:600;color:#fff}
 .footer-nav a:hover{text-decoration:underline}
-.lang{padding:1px 5px;border-radius:5px;background:rgba(255,255,255,.12);font-size:.6875rem;font-weight:700;letter-spacing:.04em}
 .footer-meta{display:grid;gap:8px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12);font-size:.875rem}
 .tm{color:#8FA0B8}
-.sponsor{margin-top:4px;margin-bottom:16px}
 
 /* Alt sayfalar */
 .crumbs ol{display:flex;flex-wrap:wrap;gap:6px;font-size:.875rem;color:var(--text-2)}

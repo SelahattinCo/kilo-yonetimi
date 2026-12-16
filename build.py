@@ -76,7 +76,7 @@ REVIEW_PAGES = {
 REVIEW_VARIANT_NOTE = "Reklam testleri için başlık çeşidi; ana sayfadan farkı yalnızca üstteki başlık: “{h1}”."
 REVIEW_SEARCH = ("Albert Kilo Yönetimi Programı tanıtım sitesinin ekip inceleme kopyası: ana sayfa, doktorlar için, "
                  "program hakkında ve indirme sayfaları gezilebilir. Ekip üyeleri bir metni seçerek ya da sayfada bir "
-                 "yere tıklayarak yorum bırakır; onay bekleyen metinler sarı çerçeveyle görünür. Açık zeminli, lacivert "
+                 "yere tıklayarak yorum bırakır. Açık zeminli, lacivert "
                  "ve mavi tonlarında bir mobil uygulama tanıtım sitesi (landing page taslağı).")
 
 # Dil rehberi ve uyum kuralları: yayımlanan hiçbir sayfada geçmemeli.

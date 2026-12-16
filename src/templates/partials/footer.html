@@ -1,4 +1,3 @@
-{% from "partials/macros.html" import onay with context %}
 <footer class="site-footer">
 <div class="wrap">
 <div class="footer-top">
@@ -9,15 +8,14 @@
 <ul role="list">
 <li><a href="{{ root }}program-hakkinda/">Program hakkında</a></li>
 <li><a href="{{ root }}doktorlar-icin/">Doktorlar için</a></li>
-<li><a href="{{ cfg.links.privacy }}" hreflang="en">Gizlilik politikası <span class="lang">EN</span></a></li>
-<li><a href="{{ cfg.links.kvkk }}" hreflang="en">KVKK aydınlatma metni <span class="lang">EN</span></a></li>
-<li><a href="{{ cfg.links.terms }}" hreflang="en">Kullanım koşulları <span class="lang">EN</span></a></li>
-<li><a href="{{ cfg.links.contact }}" hreflang="en">İletişim <span class="lang">EN</span></a></li>
-<li><a href="{{ cfg.links.company }}">albert.health</a></li>
+<li><a href="{{ cfg.links.privacy }}">Gizlilik politikası</a></li>
+<li><a href="{{ cfg.links.kvkk }}">KVKK aydınlatma metni</a></li>
+<li><a href="{{ cfg.links.terms }}">Kullanım koşulları</a></li>
+<li><a href="{{ cfg.links.contact }}">İletişim</a></li>
+<li><a href="{{ cfg.links.home }}">albert.health</a></li>
 {% if cfg.analytics.enabled %}<li><button class="linklike" type="button" data-consent-open>Çerez tercihleri</button></li>{% endif %}
 </ul>
 </nav>
-{% call onay("Karar bekliyor · sponsor beyanının metni ve yeri", "p", "sponsor") %}Bu program, iş ortaklarının desteğiyle ücretsiz sunulmaktadır.{% endcall %}
 <div class="footer-meta">
 <p>{{ cfg.company.legal_name }} · {{ cfg.company.address }} · <a href="mailto:{{ cfg.company.email }}">{{ cfg.company.email }}</a></p>
 <p>Son güncelleme: <time datetime="{{ last_updated_iso }}">{{ last_updated }}</time></p>

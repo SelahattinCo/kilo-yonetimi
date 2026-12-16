@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "partials/macros.html" import onay, icon, panel with context %}
+{% from "partials/macros.html" import icon, panel with context %}
 {% block main %}
 <section class="page-hero" aria-labelledby="baslik">
 <div class="wrap">
@@ -9,7 +9,6 @@
 <p class="eyebrow"><span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Hekimler için</p>
 <h1 id="baslik">Hastalarınız kilo yönetimi verilerini sizinle paylaşabilir</h1>
 <p class="lead">Albert Kilo Yönetimi Programı hastalarınız için ücretsizdir. Hastanız verilerini sizinle paylaştığında kilo ve ilerleme kayıtlarını görebilirsiniz.</p>
-{% call onay("Hukuk onayı · başlık önerisi", "p") %}Önerilen başlık: “Hastalarınızın kilo yönetimi sürecini kontroller arasında da görün”{% endcall %}
 <div class="page-hero-actions">
 <a class="btn btn-primary btn-lg" href="{{ share.whatsapp }}" target="_blank" rel="noopener" data-share data-share-url="{{ share.url }}" data-share-text="{{ share.text }}" data-share-title="{{ cfg.program.name }}" data-track="share_click" data-placement="hekim">{{ icon("share") }}Bağlantıyı hastanıza gönderin</a>
 <a class="link-arrow" href="#nasil-calisir">Nasıl çalışır?{{ icon("arrow") }}</a>
@@ -35,7 +34,6 @@
 <li class="step"><span class="step-n" aria-hidden="true">2</span><h3>Hastanız katılır</h3><p>Hastanız uygulamayı ücretsiz indirir ve programa katılır.</p></li>
 <li class="step"><span class="step-n" aria-hidden="true">3</span><h3>Kayıtları görün</h3><p>Hastanız sizi davet eder ya da verilerini sizinle paylaşır; kayıtları hekim panelinden görürsünüz.</p></li>
 </ol>
-{% call onay("Eksik bilgi · hekim hesabının açılış akışı ve panel adresi", "p", "note") %}Hekim paneline <a href="{{ cfg.links.doctor_login }}">dr.albert.health</a> adresinden giriş yapılır.{% endcall %}
 </div>
 </section>
 
@@ -47,7 +45,6 @@
 <ul class="checks" role="list">
 <li>{{ icon("check") }}<span>Program hastalar için ücretsizdir.</span></li>
 <li>{{ icon("check") }}<span>Program herkese açıktır; tedavi görmek ya da sizin yönlendirmeniz katılım şartı değildir.</span></li>
-{% call onay("Hukuk onayı", "li") %}{{ icon("check") }}<span>Hastanız neyi paylaşacağına kendisi karar verir.</span>{% endcall %}
 <li>{{ icon("check") }}<span>Albert sağlık hizmeti sunmaz; klinik kararlar hekime aittir.</span></li>
 </ul>
 </div>

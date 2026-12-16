@@ -116,6 +116,9 @@
     if (fin) io.observe(fin);
   }
 
+  /* --- Onay bekleyen metin yoksa önizleme şeridindeki inceleme bağlantısı gizlenir --- */
+  if (!d.querySelector(".onay")) d.querySelectorAll(".preview-bar a.preview-off").forEach(function (a) { a.hidden = true; });
+
   /* --- İnceleme modu: onay bekleyen metinleri göster, iç bağlantılarda modu koru --- */
   if (h.classList.contains("inceleme")) {
     d.querySelectorAll(".onay[hidden]").forEach(function (el) { el.hidden = false; });

@@ -37,10 +37,11 @@ app_store_id = "6741836685"
 app_store_pt = ""
 google_play = "https://play.google.com/store/apps/details?id=v2.albert.health&hl=tr"
 company = "https://albert.health/"
-privacy = "https://albert.health/privacy-policy"
-kvkk = "https://albert.health/clarification-text"
-terms = "https://albert.health/terms-and-conditions"
-contact = "https://albert.health/contact"
+home = "https://www.albert.health/tr"
+privacy = "https://www.albert.health/tr/privacy-policy"
+kvkk = "https://www.albert.health/tr/clarification-text"
+terms = "https://www.albert.health/tr/terms-and-conditions"
+contact = "https://www.albert.health/tr/contact"
 doctor_login = "https://dr.albert.health/"
 
 [company]
@@ -74,6 +75,26 @@ number = "02.26.549.25242.T"
 issued = "13.04.2026"
 valid_until = "13.04.2027"
 cycle_end = "13.04.2029"
+
+# ISO 13485: kapsam satırı yazılmaz (kullanıcı kararı, 16.12.2026). Belgede
+# belgelendirme tarihi ve 3 yıllık dönemin sonu (geçerlilik) var; gözetim yıllık.
+[[certificates]]
+standard = "ISO 13485:2016"
+title = "Kalite yönetim sistemi"
+number = "TC-75691"
+issued = "23.09.2024"
+valid_until = "22.09.2027"
+cycle_end = "22.09.2027"
+
+# Sağlık Bakanlığı kaydı. Kaynak: Sağlık Bilgi Sistemleri Genel Müdürlüğü,
+# Kayıt ve Tescil Birimi, "Aktif DAS Listesi" (16.12.2026'da kontrol edildi).
+# Liste yalnızca firma adlarını gösterir, kayıt numarası yoktur. Metin,
+# Bakanlığın DAS sayfasındaki aktif liste tanımına dayanır.
+[bakanlik_kaydi]
+title = "Sağlık Bakanlığı · Dijital Arşivleme Sistemi (DAS)"
+text = "Albert, Sağlık Bilgi Sistemleri Genel Müdürlüğü'nün ilan ettiği aktif DAS listesinde yer alır. Bu listede sağlık bilişim standartlarına ve Bakanlığın veri gönderim servislerine uyum sağlamış yazılım üreticileri bulunur."
+url = "https://kayittescil.saglik.gov.tr/TR-87095/aktif-das-listesi.html"
+link_text = "Listeyi Bakanlığın sitesinde gör"
 
 # Web analitiği. Açılırsa çerez bildirimi görünür; betik yalnızca
 # "Kabul et" seçilince yüklenir. Sağlık verisi hiçbir koşulda gönderilmez.

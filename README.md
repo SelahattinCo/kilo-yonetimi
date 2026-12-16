@@ -45,7 +45,7 @@ python build.py --review   # _review/ klasörüne inceleme kopyasını üretir
 
 İnceleme kopyasının yayındaki siteden farkları:
 
-- Üstte ekip şeridi var: bütün sayfalar (başlık testleri ve 404 dahil), sayfanın amacı, onay bekleyen metinleri gösterip gizleyen anahtar ve sayfanın arama ve paylaşım metinleri.
+- Üstte ekip şeridi var: bütün sayfalar (başlık testleri ve 404 dahil), sayfanın amacı, onay bekleyen metin varsa onları gösterip gizleyen anahtar ve sayfanın arama ve paylaşım metinleri.
 - Onay bekleyen metinler varsayılan olarak görünür.
 - Sağ alttaki **Yorum bırak** düğmesi sayfada tıklanan öğeye yorum kutusu açar. Kartlar, adımlar, SSS maddeleri gibi bloklar tek parça yorum hedefidir. Metin seçince çıkan **Yorum yap** düğmesi claude.ai'nin kendisinindir.
 - Yorum kutusu açılınca claude.ai yorum moduna geçer ve bu modda bağlantılar çalışmaz; sağ üstteki yorum simgesiyle moddan çıkılır.
@@ -58,7 +58,7 @@ Metinler değişince `python build.py --review` yeniden çalıştırılır ve `_
 
 | Dosya | Ne için |
 |---|---|
-| `site.toml` | Mod, adresler, mağaza ve akıllı bağlantılar, şirket bilgileri, sertifikalar, analitik, başlık çeşitleri |
+| `site.toml` | Mod, adresler, mağaza ve akıllı bağlantılar, şirket bilgileri, sertifikalar, Bakanlık kaydı, analitik, başlık çeşitleri |
 | `src/content/sss.toml` | Sıkça sorulan sorular ve onay durumları |
 | `src/templates/` | Sayfa şablonları (Jinja2) |
 | `src/assets/css/site.css` | Tasarım; derlemede her sayfaya gömülür |

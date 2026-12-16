@@ -68,7 +68,7 @@
 <ul class="features" role="list">
 <li data-tour-to="0"><span class="f-ico">{{ icon("chart") }}</span><div><h3>Kilo ve ölçümler</h3><p>Kilonu ve bel çevreni kaydet, değişimi grafikte gör.</p></div></li>
 <li data-tour-to="1"><span class="f-ico">{{ icon("bell") }}</span><div><h3>Hatırlatmalar</h3><p>Tedavin, ölçümlerin ve düzenli yapman gerekenler için hatırlatma kur; zamanı gelince uygulama sana haber versin.</p></div></li>
-<li data-tour-to="2 3"><span class="f-ico">{{ icon("camera") }}</span><div><h3>Öğün ve hareket kaydı</h3><p>Öğünlerini fotoğrafla kaydet, adımlarını telefonunun sağlık uygulamasından al.{% call onay("Eksik bilgi · fotoğraftan kalori tahmini ekran görüntüsüyle teyit edilmeli", "span") %} Fotoğraftan kalori tahmini de görebilirsin.{% endcall %}</p></div></li>
+<li data-tour-to="2 3"><span class="f-ico">{{ icon("camera") }}</span><div><h3>Öğün ve hareket kaydı</h3><p>Öğünlerini fotoğrafla kaydet, adımlarını telefonunun sağlık uygulamasından al.</p></div></li>
 <li data-tour-to="4 5"><span class="f-ico">{{ icon("flag") }}</span><div><h3>Haftalık küçük adımlar</h3><p>Her hafta kısa okumalar ve küçük görevlerle kendi hızında ilerle; içerikler obezite, beslenme, hareket ve tedavi sürecini anlatır.</p></div></li>
 <li><span class="f-ico">{{ icon("share-doc") }}</span><div><h3>Doktorunla paylaşım</h3><p>Dilersen verilerini kendi doktorunla paylaş ya da doktorunu Albert'e davet et. <a href="#doktor">Nasıl çalışır?</a></p></div></li>
 </ul>
@@ -99,7 +99,6 @@
 <li><span class="n" aria-hidden="true">2</span><span>Doktorunu davet et ya da verilerini onunla paylaş.</span></li>
 <li><span class="n" aria-hidden="true">3</span><span>Doktorun, paylaştığın verilerle ilerlemeni görür.</span></li>
 </ol>
-{% call onay("Hukuk onayı · ifade", "p", "on-dark") %}Doktorun ilerlemeni kontroller arasında da görebilir.{% endcall %}
 <div class="callout">{{ icon("info") }}<p>Albert doktor ya da sağlık hizmeti sağlamaz; kendi doktorunla bağlantı kurmanı kolaylaştırır. Doktorun yoksa programı yine kullanabilirsin. Paylaşıp paylaşmamak senin kararın.</p></div>
 <a class="link-arrow" href="{{ root }}doktorlar-icin/">Hekim misiniz? Doktorlar için bilgi{{ icon("arrow") }}</a>
 </div>
@@ -134,20 +133,16 @@
 <div class="data-body">
 <ul class="checks data-panel" role="list">
 <li>{{ icon("check") }}<span>Doktorunla paylaşım isteğe bağlıdır; paylaşmayı sen başlatırsın.</span></li>
-{% call onay("Hukuk onayı · gizlilik politikasıyla birebir aynı olmalı", "li") %}{{ icon("check") }}<span>Sağlık verilerin reklam amacıyla kullanılmaz ve reklam şirketleriyle paylaşılmaz.</span>{% endcall %}
-{% call onay("Eksik bilgi · gizlilik politikasıyla teyit edilmeli", "li") %}{{ icon("check") }}<span>Verilerin Türkiye'deki sunucularda saklanır.</span>{% endcall %}
-{% call onay("Eksik bilgi · silme sonrasında verinin akıbeti", "li") %}{{ icon("check") }}<span>Hesabını uygulamanın ayarlarından istediğin zaman silebilirsin.</span>{% endcall %}
 <li>{{ icon("check") }}<span>Bu sitede form yok; sayfayı gezerken senden kişisel bilgi istenmez.</span></li>
 </ul>
-<p class="inline-links"><a href="{{ cfg.links.privacy }}" hreflang="en">Gizlilik politikası</a><a href="{{ cfg.links.kvkk }}" hreflang="en">KVKK aydınlatma metni</a><a href="{{ root }}program-hakkinda/#veriler">Verilerin nasıl kullanılıyor?</a></p>
+<p class="inline-links"><a href="{{ cfg.links.privacy }}">Gizlilik politikası</a><a href="{{ cfg.links.kvkk }}">KVKK aydınlatma metni</a><a href="{{ root }}program-hakkinda/#veriler">Verilerin nasıl kullanılıyor?</a></p>
 <div class="docs-card" id="belgeler">
 <h3>Belgeler</h3>
 <dl class="docs">
 {% for c in cfg.certificates %}
-<div><dt>{{ c.standard }} · {{ c.title }}</dt><dd>{{ c.scope }}</dd><dd class="docs-meta">Sertifika no {{ c.number }} · Düzenlenme {{ c.issued }} · Bitiş {{ c.cycle_end }} (gözetim denetimleri olumlu sonuçlandıkça)</dd></div>
+<div><dt>{{ c.standard }} · {{ c.title }}</dt>{% if c.scope is defined %}<dd>{{ c.scope }}</dd>{% endif %}<dd class="docs-meta">Sertifika no {{ c.number }} · Düzenlenme {{ c.issued }} · Bitiş {{ c.cycle_end }} (gözetim denetimleri olumlu sonuçlandıkça)</dd></div>
 {% endfor %}
-{% call onay("Eksik bilgi · belgenin kapsamı, geçerlilik tarihi ve numarası", "div") %}<dt>ISO 13485</dt><dd>Tıbbi cihaz yazılımı geliştiren kuruluşlar için kalite yönetimi standardı.</dd>{% endcall %}
-{% call onay("Eksik bilgi · kaydın adı ve numarası", "div") %}<dt>Sağlık Bakanlığı kaydı</dt><dd>Kaydın adı ve numarası eklenecek.</dd>{% endcall %}
+<div><dt>{{ cfg.bakanlik_kaydi.title }}</dt><dd>{{ cfg.bakanlik_kaydi.text }}</dd><dd class="docs-meta"><a href="{{ cfg.bakanlik_kaydi.url }}">{{ cfg.bakanlik_kaydi.link_text }}</a></dd></div>
 </dl>
 <p class="docs-note">Sertifikalar {{ cfg.company.legal_name }} adına düzenlenmiştir.</p>
 </div>

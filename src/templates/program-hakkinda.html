@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "partials/macros.html" import onay, icon, cta, qr_card with context %}
+{% from "partials/macros.html" import icon, cta, qr_card with context %}
 {% block main %}
 <article class="article" aria-labelledby="baslik">
 <div class="wrap narrow">
@@ -14,7 +14,6 @@
 <li><a href="#ne-yapar">Program ne yapar?</a></li>
 <li><a href="#ne-yapmaz">Program ne yapmaz?</a></li>
 <li><a href="#kimler">Kimler katılabilir?</a></li>
-<li><a href="#ucretsiz">Program nasıl ücretsiz sunuluyor?</a></li>
 <li><a href="#veriler">Verilerin nasıl kullanılıyor?</a></li>
 <li><a href="#site">Bu site hangi verileri topluyor?</a></li>
 <li><a href="#iletisim">İletişim</a></li>
@@ -42,20 +41,9 @@
 
 <h2 id="kimler">Kimler katılabilir?</h2>
 <p>Program kilo yönetimi sürecindeki herkese açıktır. Tedavi görmen, tanı almış olman ya da doktor yönlendirmesi gerekmez; doktorun yoksa da programı kullanabilirsin.</p>
-{% call onay("Karar bekliyor · yaş sınırı ve mağaza yaş derecelendirmesiyle uyum", "p") %}Program 18 yaş ve üzerindeki kişiler içindir.{% endcall %}
-
-<h2 id="ucretsiz">Program nasıl ücretsiz sunuluyor?</h2>
-<p>Uygulamayı indirmek ve programa katılmak ücretsizdir.</p>
-{% call onay("Hukuk onayı · sponsor beyanı kararına bağlı", "p") %}Program Albert tarafından geliştirildi ve iş ortaklarının desteğiyle ücretsiz sunuluyor. Kişisel verilerin bu iş ortaklarıyla paylaşılmaz.{% endcall %}
-
-{% call onay("Karar bekliyor · içerik ve tıbbi inceleme ilkelerinin metni", "div") %}
-<h2 id="icerik">İçerikler nasıl hazırlanıyor?</h2>
-<p>Uygulamadaki içerikler güncel kaynaklara dayanır ve yayımlanmadan önce hekim incelemesinden geçer. Her içerikte son güncelleme tarihi yer alır.</p>
-{% endcall %}
 
 <h2 id="veriler">Verilerin nasıl kullanılıyor?</h2>
-<p>Doktorunla paylaşım isteğe bağlıdır; paylaşmayı sen başlatırsın. Uygulamadaki verilerinin nasıl işlendiğini Albert'in <a href="{{ cfg.links.privacy }}" hreflang="en">gizlilik politikası</a> ve <a href="{{ cfg.links.kvkk }}" hreflang="en">KVKK aydınlatma metni</a> anlatır.</p>
-{% call onay("Hukuk ve BT onayı · gizlilik politikasıyla birebir uyum", "ul", "dashes") %}<li>Sağlık verilerin reklam amacıyla kullanılmaz ve reklam şirketleriyle paylaşılmaz.</li><li>Verilerin Türkiye'deki sunucularda saklanır.</li><li>Hesabını uygulamanın ayarlarından istediğin zaman silebilirsin.</li>{% endcall %}
+<p>Doktorunla paylaşım isteğe bağlıdır; paylaşmayı sen başlatırsın. Uygulamadaki verilerinin nasıl işlendiğini Albert'in <a href="{{ cfg.links.privacy }}">gizlilik politikası</a> ve <a href="{{ cfg.links.kvkk }}">KVKK aydınlatma metni</a> anlatır.</p>
 
 <h2 id="site">Bu site hangi verileri topluyor?</h2>
 <p>Bu sitede form yok; sayfayı gezerken senden ad, telefon numarası ya da sağlık bilgisi istenmez. {% if cfg.analytics.enabled %}Siteyi nasıl kullandığını anlamamıza yardımcı olan analitik çerezler yalnızca izin verirsen kullanılır.{% else %}Site analitik ya da reklam çerezi kullanmaz.{% endif %}</p>
