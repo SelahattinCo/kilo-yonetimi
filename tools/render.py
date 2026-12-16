@@ -9,7 +9,7 @@ Gerekenler: Google Chrome, cwebp, ffmpeg.
     python3 tools/render.py            # hepsi
     python3 tools/render.py screens    # yalnızca uygulama ekranları
     python3 tools/render.py screens:ekran-hareket   # tek ekran
-    python3 tools/render.py captures   # fotoğraflı ekranlar (tools/captures/)
+    python3 tools/render.py captures   # görüntü olarak alınmış ekranlar (tools/captures/)
     python3 tools/render.py og icons   # paylaşım görseli ve simgeler
 """
 from __future__ import annotations
@@ -52,6 +52,11 @@ PHONE_SCREENS = [
 CAPTURES = [
     ("Yolculugum-A2-IcerikIrade.webp", "ekran-icerik", "#FFFFFF"),
     ("Yolculugum-A3-TebriklerIrade.webp", "ekran-gorev", "#FFFFFF"),
+    # Tanıtım videosunda kullanılan ekranlar (video oturumunun ekranlar/ klasörü)
+    ("Sagligim-Olcum-02-Liste.webp", "ekran-olcumler", "#000000"),
+    ("Sagligim-Olcum-07-KiloGiris.webp", "ekran-kilo-giris", "#000000"),
+    ("Bugun-Aktivite-01-Sec.webp", "ekran-aktivite-sec", "#000000"),
+    ("Bugun-Aktivite-02-KosuKaydi.webp", "ekran-kosu", "#000000"),
 ]
 CAPTURE_DIR = ROOT / "tools" / "captures"
 PHONE_WIDTHS = (300, 600)  # 1x ve 2x; telefon çerçevesindeki görüntü 300 px
@@ -131,10 +136,12 @@ def screens(only: set[str] | None = None) -> None:
         print("ekran: hekim-paneli")
 
 
-def captures() -> None:
+def captures(only: set[str] | None = None) -> None:
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
         for name, slug, color in CAPTURES:
+            if only and slug not in only:
+                continue
             shutil.copy(CAPTURE_DIR / name, work / name)
             html = work / f"{slug}.html"
             html.write_text(
@@ -184,7 +191,8 @@ if __name__ == "__main__":
     jobs = sys.argv[1:] or ["screens", "captures", "og", "icons"]
     for job in jobs:
         name, _, arg = job.partition(":")
-        if name == "screens" and arg:
-            screens(set(arg.split(",")))  # ör. screens:ekran-hareket
+        if name in ("screens", "captures") and arg:
+            # ör. screens:ekran-hareket ya da captures:ekran-kosu,ekran-olcumler
+            {"screens": screens, "captures": captures}[name](set(arg.split(",")))
         else:
             {"screens": screens, "captures": captures, "og": og, "icons": icons}[name]()

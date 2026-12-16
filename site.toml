@@ -49,19 +49,22 @@ legal_name = "Albert Sağlık Hizmetleri ve Ticaret A.Ş."
 address = "İçerenköy Mah. Kayışdağı Cad. Acıbadem Üniversitesi Tıp Fakültesi No:32-36C, Ataşehir/İstanbul"
 email = "info@albert.health"
 
-# Sertifikalar: ana sayfadaki "Belgeler" kartında ve ilk ekrandaki güven
-# satırında gösterilir. Bilgiler belgenin kendisinden alınır:
+# Sertifikalar: ana sayfadaki "Belgeler" bölümünde rozet olarak (yalnızca
+# standardın adı ve kısa tanımı) ve ilk ekrandaki güven satırında gösterilir.
+# Sertifika numarası, tarihler ve kapsam sitede yazmaz (kullanıcı kararı,
+# 16.12.2026); tarihler yalnızca derleme denetimi içindir. Bilgiler belgenin
+# kendisinden alınır:
 #   issued      = "Belge Düzenleme Tarihi"
 #   valid_until = "Geçerlilik Tarihi" (bir sonraki gözetim denetimine kadar)
 #   cycle_end   = "Bitiş tarihi" (3 yıllık belge döneminin sonu)
 # valid_until geçince derleme durur: gözetim denetiminin sonucu teyit edilip
 # yenilenen belgedeki tarih yazılmadan site yayınlanmaz.
-# Kapsam metni belgedeki kapsamın uygulamayı ilgilendiren kısmıdır; belgedeki
-# tam kapsam tele sağlık operasyonlarını da sayar.
+# label: rozetteki kısa tanım; icon: partials/macros.html içindeki simge adı.
 [[certificates]]
 standard = "ISO/IEC 27001:2022"
 title = "Bilgi güvenliği yönetim sistemi"
-scope = "Kapsamı, yazılım geliştirme ile web ve mobil uygulama servislerinin bilgi güvenliğini de içerir."
+label = "Bilgi güvenliği yönetimi"
+icon = "shield"
 number = "01.26.549.20254.T"
 issued = "13.04.2026"
 valid_until = "13.04.2027"
@@ -70,17 +73,20 @@ cycle_end = "13.04.2029"
 [[certificates]]
 standard = "ISO/IEC 27701:2019"
 title = "Kişisel veri yönetim sistemi"
-scope = "Kapsamı, yazılım geliştirme ile web ve mobil uygulama servislerindeki kişisel verilerin güvenliğini de içerir."
+label = "Kişisel veri yönetimi"
+icon = "user-lock"
 number = "02.26.549.25242.T"
 issued = "13.04.2026"
 valid_until = "13.04.2027"
 cycle_end = "13.04.2029"
 
-# ISO 13485: kapsam satırı yazılmaz (kullanıcı kararı, 16.12.2026). Belgede
-# belgelendirme tarihi ve 3 yıllık dönemin sonu (geçerlilik) var; gözetim yıllık.
+# ISO 13485: belgede belgelendirme tarihi ve 3 yıllık dönemin sonu (geçerlilik)
+# var; gözetim yıllık.
 [[certificates]]
 standard = "ISO 13485:2016"
 title = "Kalite yönetim sistemi"
+label = "Kalite yönetimi"
+icon = "award"
 number = "TC-75691"
 issued = "23.09.2024"
 valid_until = "22.09.2027"
@@ -88,13 +94,12 @@ cycle_end = "22.09.2027"
 
 # Sağlık Bakanlığı kaydı. Kaynak: Sağlık Bilgi Sistemleri Genel Müdürlüğü,
 # Kayıt ve Tescil Birimi, "Aktif DAS Listesi" (16.12.2026'da kontrol edildi).
-# Liste yalnızca firma adlarını gösterir, kayıt numarası yoktur. Metin,
-# Bakanlığın DAS sayfasındaki aktif liste tanımına dayanır.
+# Liste yalnızca firma adlarını gösterir, kayıt numarası yoktur. Rozet bu
+# listeye bağlanır.
 [bakanlik_kaydi]
-title = "Sağlık Bakanlığı · Dijital Arşivleme Sistemi (DAS)"
-text = "Albert, Sağlık Bilgi Sistemleri Genel Müdürlüğü'nün ilan ettiği aktif DAS listesinde yer alır. Bu listede sağlık bilişim standartlarına ve Bakanlığın veri gönderim servislerine uyum sağlamış yazılım üreticileri bulunur."
+name = "Sağlık Bakanlığı"
+label = "Dijital Arşivleme Sistemi kaydı"
 url = "https://kayittescil.saglik.gov.tr/TR-87095/aktif-das-listesi.html"
-link_text = "Listeyi Bakanlığın sitesinde gör"
 
 # Web analitiği. Açılırsa çerez bildirimi görünür; betik yalnızca
 # "Kabul et" seçilince yüklenir. Sağlık verisi hiçbir koşulda gönderilmez.

@@ -33,22 +33,22 @@
 {# 2 · Kimler için: "benim için mi?" sorusu #}
 <section class="section" id="kimler-icin" aria-labelledby="kimler-baslik">
 <div class="wrap">
-<div class="section-head">
+<div class="section-head" data-reveal>
 <p class="kicker">Kimler için?</p>
 <h2 id="kimler-baslik">Kilo yönetimi yolculuğunun neresinde olursan ol</h2>
 </div>
 <ul class="cards-3" role="list">
-<li class="card">
+<li class="card" data-reveal="0">
 <span class="card-ico">{{ icon("clipboard") }}</span>
 <h3>Tedavi sürecindeysen</h3>
 <p>Tedavi ve kullanım hatırlatmalarını kur, kayıtlarını tut, kontrollerinde doktorunla paylaş.</p>
 </li>
-<li class="card">
+<li class="card" data-reveal="1">
 <span class="card-ico">{{ icon("stetho") }}</span>
 <h3>Doktorun önerdiyse</h3>
 <p>Nereden başlayacağını öğren, küçük adımlarla ilerle, bir sonraki görüşmende neler yaptığını göster.</p>
 </li>
-<li class="card">
+<li class="card" data-reveal="2">
 <span class="card-ico">{{ icon("sprout") }}</span>
 <h3>Kendi başına başlamak istiyorsan</h3>
 <p>Kilonu takip et, güvenilir bilgilerle kendi yolunu çiz.</p>
@@ -59,39 +59,89 @@
 </section>
 
 {# 3 · Uygulamada neler var: doğrulanmış özellikler, gerçek ekranlar #}
-<section class="section section-tint" id="program" aria-labelledby="program-baslik">
-<div class="wrap feature-grid">
-<div class="feature-copy">
+<section class="section section-tint section-player" id="program" aria-labelledby="program-baslik">
+{#- Tanıtım videosundaki sahne dili: her özellik bir sahne; telefonda gerçek ekranlar
+    sırayla değişir, dokunma halkası bir sonraki ekranı haber verir. Ekranlar ekip
+    ekran tuvalindeki ve tanıtım videosundaki gerçek uygulama ekranlarıdır
+    (tools/render.py). tap: dokunulan yer (ekran genişliği ve yüksekliğinin yüzdesi);
+    light: koyu ya da mavi zemin üstünde açık halka; flash: fotoğraf çekme ışığı. -#}
+{% set shots = {
+  "ekran-olcumler": "Sağlık Ölçümlerim ekranı: tansiyon, oksijen seviyesi, kolesterol ve kan şekeri gibi ölçümlerin listesi",
+  "ekran-kilo": "Sağlık Ölçümlerim ekranı: haftalık kilo grafiği ve 89,4 kg, 89,7 kg, 89,5 kg kayıtları",
+  "ekran-kilo-giris": "Yeni Değer Ekle ekranı: kilo, boy, VKİ ve bel çevresi alanları",
+  "ekran-hatirlatici": "Hatırlatıcı kurma ekranı: her gün 08.00 ve 20.00 için iki hatırlatma",
+  "ekran-ogun": "Öğün kaydı ekranı: öğle yemeğinin fotoğrafı, not alanı ve öğün tarihi",
+  "ekran-aktivite-sec": "Aktiviteler ekranı: koşu, basketbol, bisiklet, fitness, yürüyüş ve yüzme gibi aktivitelerin listesi",
+  "ekran-kosu": "Koşu kaydı ekranı: süre, mesafe, not, saat ve tarih alanları",
+  "ekran-hareket": "Aktiviteler ekranı: 15 dakikalık yürüyüş 82 kcal, iki 30 dakikalık koşu 460'ar kcal ve Yeni Ekle düğmesi",
+  "ekran-icerik": "Haftalık okuma ekranı: kilo alımının biyolojisini anlatan “Neden Sadece İrade Değil” başlıklı kısa içerik",
+  "ekran-gorev": "Görev tamamlandı ekranı: “Tebrikler! Bu görevi tamamladın.” mesajı ve tamamlanan okuma kartı",
+} %}
+{% set scenes = [
+  {"id": "olcumler", "tab": "Ölçümler", "icon": "chart", "bars": "8 5 22",
+   "title": "Değişimini grafikte gör",
+   "text": "Kilonu, bel çevreni ve diğer sağlık ölçümlerini birkaç dokunuşla kaydet; grafik zaman içindeki değişimi gösterir.",
+   "steps": [{"s": "ekran-olcumler"}, {"s": "ekran-kilo", "tap": [49.7, 92.6], "light": 1}, {"s": "ekran-kilo-giris"}]},
+  {"id": "hatirlatma", "tab": "Hatırlatma", "icon": "bell", "bars": "15 16 35",
+   "title": "Zamanı gelince haber verir",
+   "text": "Tedavin, ölçümlerin ve düzenli yapman gerekenler için gününü ve saatini seç, hatırlatıcını kur.",
+   "steps": [{"s": "ekran-olcumler", "tap": [89.4, 15.7]}, {"s": "ekran-hatirlatici", "tap": [50, 86.4], "light": 1}]},
+  {"id": "ogun", "tab": "Öğün", "icon": "camera", "bars": "22 27 37",
+   "title": "Öğününü bir fotoğrafla kaydet",
+   "text": "Tabağının fotoğrafını çek, not ekle; öğünlerin gün gün kayıtlı kalsın.",
+   "steps": [{"s": "ekran-ogun", "flash": 1, "tap": [73.9, 93.6], "light": 1, "ms": 3600}]},
+  {"id": "hareket", "tab": "Hareket", "icon": "run", "bars": "29 10 33",
+   "title": "Yaptığın her hareketi kaydet",
+   "text": "Yürüyüş, koşu ya da bisiklet; aktiviteni seç, süresini gir. Adımlarını da telefonunun sağlık uygulamasından al.",
+   "steps": [{"s": "ekran-aktivite-sec", "tap": [30, 27.4]}, {"s": "ekran-kosu", "tap": [29, 36.9]}, {"s": "ekran-hareket"}]},
+  {"id": "haftalik", "tab": "Haftalık", "icon": "flag", "bars": "13 21 46",
+   "title": "Her hafta küçük adımlar",
+   "text": "Kısa okumalara göz at, haftanın görevlerini tamamla; içerikler obezite, beslenme, hareket ve tedavi sürecini anlatır.",
+   "steps": [{"s": "ekran-icerik"}, {"s": "ekran-gorev"}]},
+] %}
+<div class="wrap player" data-player>
+<div class="player-head">
 <p class="kicker">Program</p>
 <h2 id="program-baslik">Uygulamada neler var?</h2>
 <p class="section-lead">Albert Health uygulamasındaki bu programla kilonu, ölçümlerini, öğünlerini ve hareketini tek yerde kaydeder, hatırlatmalarını kurarsın.</p>
-<ul class="features" role="list">
-<li data-tour-to="0"><span class="f-ico">{{ icon("chart") }}</span><div><h3>Kilo ve ölçümler</h3><p>Kilonu ve bel çevreni kaydet, değişimi grafikte gör.</p></div></li>
-<li data-tour-to="1"><span class="f-ico">{{ icon("bell") }}</span><div><h3>Hatırlatmalar</h3><p>Tedavin, ölçümlerin ve düzenli yapman gerekenler için hatırlatma kur; zamanı gelince uygulama sana haber versin.</p></div></li>
-<li data-tour-to="2 3"><span class="f-ico">{{ icon("camera") }}</span><div><h3>Öğün ve hareket kaydı</h3><p>Öğünlerini fotoğrafla kaydet, adımlarını telefonunun sağlık uygulamasından al.</p></div></li>
-<li data-tour-to="4 5"><span class="f-ico">{{ icon("flag") }}</span><div><h3>Haftalık küçük adımlar</h3><p>Her hafta kısa okumalara göz at, küçük görevleri tamamla; içerikler obezite, beslenme, hareket ve tedavi sürecini anlatır.</p></div></li>
-<li><span class="f-ico">{{ icon("share-doc") }}</span><div><h3>Doktorunla paylaşım</h3><p>Verilerini kendi doktorunla paylaşabilir ya da doktorunu Albert'e davet edebilirsin. <a href="#doktor">Nasıl çalışır?</a></p></div></li>
-</ul>
-<div class="m-only">{{ cta("features", "Uygulamayı indir") }}</div>
 </div>
-<div class="feature-visual">
-{# Ekranlar, ekip ekran tuvalindeki gerçek uygulama ekranlarıdır (tools/render.py). #}
-{{ tour([
-  {"slug": "ekran-kilo", "label": "Kilo", "alt": "Sağlık Ölçümlerim ekranı: haftalık kilo grafiği ve 89,4 kg, 89,7 kg, 89,5 kg kayıtları"},
-  {"slug": "ekran-hatirlatici", "label": "Hatırlatma", "alt": "Hatırlatıcı kurma ekranı: her gün 08.00 ve 20.00 için iki hatırlatma"},
-  {"slug": "ekran-ogun", "label": "Öğün", "alt": "Öğün kaydı ekranı: öğle yemeğinin fotoğrafı, not alanı ve öğün tarihi"},
-  {"slug": "ekran-hareket", "label": "Hareket", "alt": "Aktiviteler ekranı: 15 dakikalık yürüyüş 82 kcal, iki 30 dakikalık koşu 460'ar kcal ve Yeni Ekle düğmesi"},
-  {"slug": "ekran-icerik", "label": "Okuma", "alt": "Haftalık okuma ekranı: kilo alımının biyolojisini anlatan “Neden Sadece İrade Değil” başlıklı kısa içerik"},
-  {"slug": "ekran-gorev", "label": "Görev", "alt": "Görev tamamlandı ekranı: “Tebrikler! Bu görevi tamamladın.” mesajı ve tamamlanan okuma kartı"},
-]) }}
+<div class="scene-box">
+<span class="scene-bar" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<ol class="scenes" role="list">
+{% for sc in scenes %}
+<li class="scene{% if loop.first %} is-on{% endif %}" id="ozellik-{{ sc.id }}" data-scene data-bars="{{ sc.bars }}" data-steps="{{ sc.steps|tojson|forceescape }}">
+<h3 class="scene-title">{{ sc.title }}</h3>
+<p class="scene-text">{{ sc.text }}</p>
+</li>
+{% endfor %}
+</ol>
 </div>
+<figure class="player-stage" data-reveal>
+<div class="phone player-phone">
+{% for slug, alt in shots.items() %}
+<img class="shot{% if loop.first %} is-on{% endif %}" data-shot="{{ slug }}" src="{{ root }}assets/img/{{ slug }}-300.webp" srcset="{{ root }}assets/img/{{ slug }}-300.webp 300w, {{ root }}assets/img/{{ slug }}-600.webp 600w" sizes="(min-width: 900px) 300px, 232px" width="300" height="652" alt="{{ alt }}" loading="lazy" decoding="async"{% if not loop.first %} aria-hidden="true"{% endif %}>
+{% endfor %}
+<span class="screen-fx" aria-hidden="true"><span class="flash"></span><span class="tap"></span></span>
+</div>
+<figcaption class="visual-note">Uygulama ekranları · örnek veriler</figcaption>
+</figure>
+<div class="player-nav" data-player-nav hidden>
+<div class="player-tabs" role="group" aria-label="Gösterilen özellik">
+{% for sc in scenes %}
+<button type="button" class="player-tab" data-player-tab aria-controls="ozellik-{{ sc.id }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ icon(sc.icon) }}<span class="tab-label">{{ sc.tab }}</span><span class="tab-bar" aria-hidden="true"><span></span></span></button>
+{% endfor %}
+</div>
+<button type="button" class="player-toggle" data-player-toggle aria-label="Otomatik geçişi durdur"><span class="i-pause">{{ icon("pause") }}</span><span class="i-play">{{ icon("play") }}</span></button>
+</div>
+<p class="player-more">{{ icon("share-doc") }}<span><strong>Doktorunla paylaşım:</strong> verilerini kendi doktorunla paylaşabilir ya da doktorunu Albert'e davet edebilirsin. <a href="#doktor">Nasıl çalışır?</a></span></p>
+<div class="player-cta m-only">{{ cta("features", "Uygulamayı indir") }}</div>
 </div>
 </section>
 
 {# 4 · Doktorunla: farklılaştırıcı; yanlış algıyı (Albert doktor sağlar) önler #}
 <section class="section section-navy" id="doktor" aria-labelledby="doktor-baslik">
 <div class="wrap doctor-grid">
-<div class="doctor-copy">
+<div class="doctor-copy" data-reveal>
 <p class="kicker">Paylaşım</p>
 <h2 id="doktor-baslik">Doktorunla birlikte ilerlemek istersen</h2>
 <ol class="mini-steps" role="list">
@@ -109,14 +159,14 @@
 {# 5 · Üç adım: kayıt sürprizini ve bırakmayı azaltır #}
 <section class="section" id="nasil" aria-labelledby="nasil-baslik">
 <div class="wrap">
-<div class="section-head center">
+<div class="section-head center" data-reveal>
 <p class="kicker">Nasıl başlarım?</p>
 <h2 id="nasil-baslik">Başlamak üç adım</h2>
 </div>
 <ol class="steps" role="list">
-<li class="step"><span class="step-n" aria-hidden="true">1</span><h3>İndir</h3><p>Butona dokun, uygulamayı indir.</p></li>
-<li class="step"><span class="step-n" aria-hidden="true">2</span><h3>Hesabını oluştur</h3><p>Telefon numaranı yaz, sana gelen doğrulama koduyla giriş yap.</p></li>
-<li class="step"><span class="step-n" aria-hidden="true">3</span><h3>Programa katıl</h3><p>Program seni karşılar. Birkaç soruyu yanıtladıktan sonra yolculuğun hazır olur.</p></li>
+<li class="step" data-reveal="0"><span class="step-n" aria-hidden="true">1</span><h3>İndir</h3><p>Butona dokun, uygulamayı indir.</p></li>
+<li class="step" data-reveal="1"><span class="step-n" aria-hidden="true">2</span><h3>Hesabını oluştur</h3><p>Telefon numaranı yaz, sana gelen doğrulama koduyla giriş yap.</p></li>
+<li class="step" data-reveal="2"><span class="step-n" aria-hidden="true">3</span><h3>Programa katıl</h3><p>Program seni karşılar. Birkaç soruyu yanıtladıktan sonra yolculuğun hazır olur.</p></li>
 </ol>
 <div class="center-row m-only">{{ cta("steps", "Uygulamayı indir") }}</div>
 </div>
@@ -125,25 +175,25 @@
 {# 6 · Veriler: gizlilik kaygısı benimsemeyi etkileyen başlıca engellerden #}
 <section class="section section-tint" id="veriler" aria-labelledby="veriler-baslik">
 <div class="wrap data-grid">
-<div class="data-head">
+<div class="data-head" data-reveal>
 <p class="kicker">Verilerin</p>
 <h2 id="veriler-baslik">Verilerini kimin göreceğine sen karar verirsin</h2>
 </div>
 <div class="data-body">
-<ul class="checks data-panel" role="list">
+<ul class="checks data-panel" role="list" data-reveal="1">
 <li>{{ icon("check") }}<span>Doktorunla paylaşımı sen başlatırsın.</span></li>
 <li>{{ icon("check") }}<span>Bu siteyi gezmek için kişisel bilgi vermen gerekmez.</span></li>
 </ul>
 <p class="inline-links"><a href="{{ cfg.links.privacy }}">Gizlilik politikası</a><a href="{{ cfg.links.kvkk }}">KVKK aydınlatma metni</a><a href="{{ root }}program-hakkinda/#veriler">Verilerin nasıl kullanılıyor?</a></p>
-<div class="docs-card" id="belgeler">
-<h3>Belgeler</h3>
-<dl class="docs">
+<div class="seals" id="belgeler">
+<h3 class="seals-title">Belgeler</h3>
+<ul class="seal-list" role="list">
 {% for c in cfg.certificates %}
-<div><dt>{{ c.standard }} · {{ c.title }}</dt>{% if c.scope is defined %}<dd>{{ c.scope }}</dd>{% endif %}<dd class="docs-meta">Sertifika no {{ c.number }} · Düzenlenme {{ c.issued }} · Bitiş {{ c.cycle_end }}</dd></div>
+<li class="seal seal-{{ loop.index }}" data-reveal="{{ loop.index0 }}"><span class="seal-ico">{{ icon(c.icon) }}</span><span class="seal-name">{{ c.standard.split(":")[0] }}</span><span class="seal-sub">{{ c.label }}</span></li>
 {% endfor %}
-<div><dt>{{ cfg.bakanlik_kaydi.title }}</dt><dd>{{ cfg.bakanlik_kaydi.text }}</dd><dd class="docs-meta"><a href="{{ cfg.bakanlik_kaydi.url }}">{{ cfg.bakanlik_kaydi.link_text }}</a></dd></div>
-</dl>
-<p class="docs-note">Sertifikalar {{ cfg.company.legal_name }} adına düzenlenmiştir; bitiş tarihleri, gözetim denetimleri olumlu sonuçlandıkça geçerlidir.</p>
+<li class="seal seal-gov" data-reveal="{{ cfg.certificates|length }}"><a href="{{ cfg.bakanlik_kaydi.url }}"><span class="seal-ico">{{ icon("landmark") }}</span><span class="seal-name">{{ cfg.bakanlik_kaydi.name }}</span><span class="seal-sub">{{ cfg.bakanlik_kaydi.label }}{{ icon("external", "ico ext") }}</span><span class="sr-only"> (Bakanlığın sitesindeki aktif DAS listesi)</span></a></li>
+</ul>
+</div>
 </div>
 </div>
 </div>
@@ -152,7 +202,7 @@
 {# 7 · Sıkça sorulan sorular: itirazları karşılar, GEO için doğrudan yanıtlar #}
 <section class="section" id="sss" aria-labelledby="sss-baslik">
 <div class="wrap narrow">
-<div class="section-head center">
+<div class="section-head center" data-reveal>
 <p class="kicker">Sıkça sorulanlar</p>
 <h2 id="sss-baslik">Aklındaki sorular</h2>
 </div>

@@ -4,6 +4,7 @@
    - Paylaşım (Web Share API, yoksa WhatsApp)
    - /basla/ sayfasında akıllı bağlantıya yönlendirir
    - İnceleme modu (?inceleme=1)
+   - Özellik oynatıcısı ve kaydırınca belirme (hareketi azalt tercihine uyar)
    - Olay katmanı: window.dataLayer (analitik yalnızca izin verilirse yüklenir)
    Kişisel veri toplanmaz; tarayıcıya yalnızca çerez tercihi (analitik açıksa) yazılır. */
 (function () {
@@ -137,62 +138,159 @@
     a.href = u.pathname + u.search + u.hash;
   });
 
-  /* --- Ekran turu: ekranlar sırayla değişir; görünür değilken, fare üstündeyken ya da
-         odak içindeyken bekler; hareketi azalt tercihinde kendiliğinden başlamaz --- */
-  d.querySelectorAll("[data-tour]").forEach(function (tour) {
-    var shots = tour.querySelectorAll(".tour-shot"), tabs = tour.querySelectorAll("[data-tour-tab]");
-    var toggle = tour.querySelector("[data-tour-toggle]"), nav = tour.querySelector("[data-tour-nav]");
-    if (!nav || !toggle || shots.length < 2 || shots.length !== tabs.length) return;
-    var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var i = 0, stopped = !!reduce, visible = !("IntersectionObserver" in window), held = 0;
-    var items = Array.prototype.map.call(d.querySelectorAll("[data-tour-to]"), function (li) {
-      return { el: li, idx: li.getAttribute("data-tour-to").split(" ").map(Number) };
-    });
-    function render() {
-      items.forEach(function (it) { it.el.classList.toggle("is-active", it.idx.indexOf(i) >= 0); });
-      shots.forEach(function (s, k) {
-        s.classList.toggle("is-on", k === i);
-        if (k === i) s.removeAttribute("aria-hidden"); else s.setAttribute("aria-hidden", "true");
+  var reduce = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var canMatch = function (el, sel) { try { return el.matches(sel); } catch (e) { return false; } };
+
+  /* --- Özellik oynatıcısı: tanıtım videosunun sahne dili. Her özellik bir sahnedir; telefonda
+         ekranlar sırayla değişir, dokunma halkası bir sonraki ekranı haber verir. Görünür değilken
+         durur. Klavye odağı ya da fare sekmelerin üstündeyken sahne bitince bir sonrakine geçmez.
+         Hareketi azalt tercihinde kendiliğinden ilerlemez; seçilen sahne bir kez, halkasız oynar. --- */
+  d.querySelectorAll("[data-player]").forEach(function (pl) {
+    var scenes = Array.prototype.slice.call(pl.querySelectorAll("[data-scene]"));
+    var tabs = Array.prototype.slice.call(pl.querySelectorAll("[data-player-tab]"));
+    var toggle = pl.querySelector("[data-player-toggle]"), nav = pl.querySelector("[data-player-nav]");
+    var stage = pl.querySelector(".player-stage"), tap = pl.querySelector(".tap"), flash = pl.querySelector(".flash");
+    var bars = pl.querySelectorAll(".scene-bar i"), shots = {};
+    pl.querySelectorAll("[data-shot]").forEach(function (im) { shots[im.getAttribute("data-shot")] = im; });
+    if (!scenes.length || scenes.length !== tabs.length || !toggle || !nav || !stage) return;
+    var plan;
+    try {
+      plan = scenes.map(function (sc) {
+        var t = 0;
+        var steps = JSON.parse(sc.getAttribute("data-steps")).map(function (st, k, all) {
+          var ms = st.ms || (k === all.length - 1 ? 2600 : 1900);
+          var o = { s: st.s, at: t, ms: ms, tap: st.tap, light: !!st.light, flash: !!st.flash };
+          t += ms;
+          return o;
+        });
+        return { steps: steps, total: t, bars: (sc.getAttribute("data-bars") || "").split(" ").map(Number) };
       });
-      tabs.forEach(function (t, k) { t.setAttribute("aria-pressed", k === i ? "true" : "false"); });
+    } catch (e) { return; }
+    var cur = 0, step = -1, tapped = -1, elapsed = 0, last = 0, raf = 0;
+    var auto = !reduce, once = false, held = 0, seen = false;
+    var visible = !("IntersectionObserver" in window);
+
+    function show(slug) {
+      Object.keys(shots).forEach(function (k) {
+        var on = k === slug;
+        shots[k].classList.toggle("is-on", on);
+        if (on) shots[k].removeAttribute("aria-hidden"); else shots[k].setAttribute("aria-hidden", "true");
+      });
+    }
+    function replay(el, cls) {
+      if (!el || reduce) return;
+      el.classList.remove(cls);
+      void el.offsetWidth; // animasyonu baştan başlat
+      el.classList.add(cls);
+    }
+    function scene(n) {
+      cur = (n + scenes.length) % scenes.length;
+      step = -1; tapped = -1; elapsed = 0;
+      scenes.forEach(function (sc) { sc.classList.remove("is-on"); });
+      void pl.offsetWidth;
+      scenes[cur].classList.add("is-on");
+      tabs.forEach(function (t, k) { t.setAttribute("aria-pressed", k === cur ? "true" : "false"); });
+      plan[cur].bars.forEach(function (v, k) { if (bars[k] && v >= 0) bars[k].style.height = v + "%"; });
+      frame(0);
+    }
+    function frame(dt) {
+      var p = plan[cur];
+      elapsed = Math.min(p.total, elapsed + dt);
+      var k = 0;
+      while (k < p.steps.length - 1 && elapsed >= p.steps[k + 1].at) k++;
+      if (k !== step) {
+        step = k;
+        show(p.steps[k].s);
+        if (p.steps[k].flash) replay(flash, "is-on");
+      }
+      var st = p.steps[step];
+      if (st.tap && tapped !== step && elapsed >= st.at + st.ms - 950) {
+        tapped = step;
+        if (tap && !reduce) {
+          tap.style.left = st.tap[0] + "%";
+          tap.style.top = st.tap[1] + "%";
+          tap.classList.toggle("is-light", st.light);
+          replay(tap, "is-on");
+        }
+      }
+      tabs.forEach(function (t, j) {
+        var b = t.querySelector(".tab-bar span");
+        if (b) b.style.transform = "scaleX(" + (j === cur ? elapsed / p.total : 0) + ")";
+      });
+      if (elapsed >= p.total) {
+        once = false;
+        if (auto && !held) scene(cur + 1);
+      }
+    }
+    function running() {
+      if (!visible) return false;
+      if (elapsed < plan[cur].total) return auto || once;
+      return auto && !held;
+    }
+    function tick(now) {
+      raf = 0;
+      if (!running()) return;
+      // Gerçek zamana göre ilerler; sekme uzun süre arka planda kaldıysa en çok 1 sn atlar.
+      frame(last ? Math.min(now - last, 1000) : 0);
+      last = now;
+      raf = requestAnimationFrame(tick);
     }
     function state() {
-      var playing = !stopped && visible;
-      tour.classList.toggle("is-playing", playing);
-      tour.classList.toggle("is-held", playing && held > 0);
-      tour.classList.toggle("is-stopped", stopped);
-      toggle.setAttribute("aria-label", stopped ? "Ekranları sırayla göster" : "Otomatik geçişi durdur");
-    }
-    function go(k) {
-      i = (k + shots.length) % shots.length;
-      render();
-      tour.classList.remove("is-playing");
-      void tour.offsetWidth; // ilerleme çubuğunu baştan başlat
-      state();
+      pl.classList.toggle("is-stopped", !auto);
+      toggle.setAttribute("aria-label", auto ? "Otomatik geçişi durdur" : "Özellikleri sırayla göster");
+      if (running() && !raf) { last = 0; raf = requestAnimationFrame(tick); }
     }
     function hold(n) { held = Math.max(0, held + n); state(); }
-    tabs.forEach(function (t, k) { t.addEventListener("click", function () { go(k); }); });
-    toggle.addEventListener("click", function () { stopped = !stopped; state(); });
-    tour.addEventListener("animationend", function (e) { if (e.animationName === "tour-bar") go(i + 1); });
-    tour.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") hold(1); });
-    tour.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") hold(-1); });
-    tour.addEventListener("focusin", function () { hold(1); });
-    tour.addEventListener("focusout", function () { hold(-1); });
-    if (!visible) new IntersectionObserver(function (es) {
-      visible = es[es.length - 1].isIntersecting; state();
-    }, { threshold: 0.45 }).observe(tour);
-    /* Özellik listesinde fareyle bir maddenin üstüne gelince ilgili ekran gösterilir */
-    items.forEach(function (it) {
-      it.el.addEventListener("pointerenter", function (e) {
-        if (e.pointerType !== "mouse") return;
-        if (it.idx.indexOf(i) < 0) go(it.idx[0]);
-        hold(1);
-      });
-      it.el.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") hold(-1); });
+    tabs.forEach(function (t, k) {
+      t.addEventListener("click", function () { scene(k); once = !auto; state(); });
     });
+    toggle.addEventListener("click", function () { auto = !auto; once = false; state(); });
+    // Yalnızca klavye odağı bekletir; fareyle tıklanan sekme sahnesini oynatır.
+    pl.addEventListener("focusin", function (e) {
+      if (canMatch(e.target, ":focus-visible")) { e.target.setAttribute("data-held", ""); hold(1); }
+    });
+    pl.addEventListener("focusout", function (e) {
+      if (e.target.hasAttribute("data-held")) { e.target.removeAttribute("data-held"); hold(-1); }
+    });
+    nav.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") hold(1); });
+    nav.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") hold(-1); });
+    if (!visible) new IntersectionObserver(function (es) {
+      visible = es[es.length - 1].isIntersecting;
+      // İlk görünüşte sahne baştan başlar; başlık girişi ziyaretçinin gözü önünde olur.
+      if (visible && !seen) { seen = true; scene(cur); }
+      state();
+    }, { threshold: 0.4 }).observe(stage);
     nav.hidden = false;
-    render(); state();
+    pl.classList.add("is-ready");
+    scene(0);
+    state();
   });
+
+  /* --- Kaydırınca belirme: hareket kitindeki giriş (24 px yukarıdan, 600 ms, 120 ms kademe).
+         İlk ekranda görünenler beklemez; hareketi azalt tercihinde hiç uygulanmaz. --- */
+  var reveal = d.querySelectorAll("[data-reveal]");
+  if (reveal.length && !reduce && "IntersectionObserver" in window) {
+    var rio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        rio.unobserve(e.target);
+        e.target.classList.add("is-in");
+      });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    reveal.forEach(function (el) {
+      if (el.getBoundingClientRect().top < window.innerHeight) return;
+      var i = parseInt(el.getAttribute("data-reveal"), 10);
+      if (i > 0) el.style.transitionDelay = Math.min(i, 5) * 120 + "ms";
+      el.classList.add("reveal");
+      el.addEventListener("transitionend", function done(ev) {
+        if (ev.target !== el || ev.propertyName !== "opacity") return;
+        el.removeEventListener("transitionend", done);
+        el.classList.remove("reveal", "is-in");
+        el.style.transitionDelay = "";
+      });
+      rio.observe(el);
+    });
+  }
 
   /* --- /basla/: mobilde akıllı bağlantıya geç; uygulama içi tarayıcıda butonlar kalır --- */
   if (page === "basla" && mobile && !inapp && !q.has("kal") && !cfg.review) {

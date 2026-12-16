@@ -95,9 +95,15 @@ SSS'de aynı işi `sss.toml` içindeki `onay` alanı görür; onay bekleyen soru
 
 Uygulama ekranları, hekim paneli görüntüsü, paylaşım görseli ve simgeler `tools/render.py` ile (Google Chrome, `cwebp`, `ffmpeg`) üretilip `src/assets/img/` altına eklenmiştir; CI bunları yeniden üretmez. Ekran kaynakları tasarım kitaplığındadır ve bu depoda yer almaz. Ekranlardaki bütün veriler örnektir.
 
-Ana sayfadaki "Uygulamada neler var?" bölümü, altı gerçek uygulama ekranını tek telefon çerçevesinde sırayla gösterir (Kilo, Hatırlatma, Öğün, Hareket, Okuma, Görev). Ekranlar kendiliğinden 4,5 saniyede bir değişir; bölüm görünmüyorken, fare üstündeyken ya da klavye odağı içindeyken bekler, "hareketi azalt" tercihinde hiç başlamaz ve duraklat düğmesiyle durdurulabilir. Listeye `index.html` içindeki `tour([...])` çağrısından ekran eklenir ya da çıkarılır; yeni ekran önce `tools/render.py` ile üretilmelidir. Fotoğraf içeren ekranlar tasarım kitaplığında daha önce görüntüye çevrilmiş hâlleriyle `tools/captures/` altından alınır (`python3 tools/render.py captures`).
+Ana sayfadaki "Uygulamada neler var?" bölümü, tanıtım videosunun sahne dilini sitede yeniden kurar; videonun kendisi kullanılmaz (kapanış kartında sponsor web adresi ve onay kodu var). Beş sahne vardır: Ölçümler, Hatırlatma, Öğün, Hareket, Haftalık. Her sahnede telefon çerçevesindeki gerçek ekranlar sırayla değişir; bir sonraki ekrandan önce dokunulan yerde bir halka belirir, öğün sahnesinde fotoğraf ışığı yanar. Başlık ve cümle 24 px yukarıdan kayarak gelir, soldaki lacivert şeridin katmanları sahneye göre değişir. Süreler ve eğriler Albert Hareket Kiti'nden alınır: giriş 600 ms, ekran geçişi 500 ms, şerit 1200 ms, dokunma halkası 900 ms.
 
-İlaç hatırlatıcısı, sponsor etiketi, hafta sayacı ("Hafta 1/16", "Hafta 1/48"), sesli asistan ve tele sağlık içeren ekranlar sitede kullanılmaz.
+Oynatıcı bölüm görünmüyorken durur. Klavye odağı ya da fare sekmelerin üstündeyken sahne biter ama sıradakine geçilmez. Duraklat düğmesiyle durdurulabilir; duraklatılmışken seçilen sahne bir kez oynar. "Hareketi azalt" tercihinde kendiliğinden ilerlemez, halka ve ışık gösterilmez. JS yoksa beş sahne düz liste olarak görünür.
+
+Sahneler, adımları ve dokunma noktaları `index.html` içindeki `scenes` listesindedir. `tap` dokunulan yeri ekranın yüzdesi olarak verir: [soldan, üstten]. Yeni ekran önce `tools/render.py` ile üretilir. Görüntü olarak alınmış ekranlar `tools/captures/` altından eklenir (`python3 tools/render.py captures:ekran-adi`). Ölçümler listesi, kilo girişi, aktivite seçimi ve koşu kaydı ekranları tanıtım videosunun ekran klasöründen alınmıştır.
+
+İlaç hatırlatıcısı ya da ilaç adı, sponsor etiketi, hafta sayacı ("Hafta 1/16", "Hafta 1/48"), cihaz markaları, sesli asistan, tele sağlık, "beslenme planı" sorusu ve ölçüm yorumu içeren ekranlar sitede kullanılmaz.
+
+Sayfanın geri kalanında bölüm başlıkları ve kartlar kaydırınca yerine kayarak gelir (`data-reveal`, 120 ms kademe). İlk ekrandaki iki kart 4 saniyelik döngüyle 6 px süzülür. İkisi de "hareketi azalt" tercihinde kapalıdır.
 
 ## Lisanslar ve markalar
 
